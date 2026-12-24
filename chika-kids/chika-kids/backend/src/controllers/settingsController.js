@@ -815,6 +815,7 @@ async function ensureSettings() {
 exports.getSettings = async (req, res) => {
 
     try {
+    res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
 
         const row = await ensureSettings();
         const settings = normalizeSettings(row.settings, row.settings?.emailSettings || {});
