@@ -853,7 +853,11 @@ exports.updateSettings = async (req, res) => {
 
     try {
 
-        const incoming = req.body;
+        const rawBody = req.body && typeof req.body === "object" ? req.body : {};
+        const incoming =
+            rawBody.settings && typeof rawBody.settings === "object" && !Array.isArray(rawBody.settings)
+                ? rawBody.settings
+                : rawBody;
 
         if (!incoming || typeof incoming !== "object" || Array.isArray(incoming)) {
             return res.status(400).json({
