@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="config.js"></script>
+  <title>نموذج الطلب | Chika Kids</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <script src="theme.js"></script>
+
+  <style>
+    :root {
+      --theme-primary: #ff4f91;
+      --theme-secondary: #282522;
+      --theme-accent: #e52d70;
+      --theme-bg: #fffaf7;
+      --theme-text: #302b28;
+      --theme-header-bg: #282522;
+      --theme-soft: rgba(255, 79, 145, 0.12);
+      --primary-color: var(--theme-header-bg);
+      --secondary-color: var(--theme-secondary);
+      --accent-color: var(--theme-primary);
+      --background-color: var(--theme-bg);
+      --input-bg: var(--theme-bg);
+      --hover-input-bg: var(--theme-soft);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--background-color);
+      padding-bottom: 40px;
+      color: var(--theme-text);
+    }
+
+    #orderForm {
+      background: #fff;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0,0,0,.09);
+      max-width: 500px;
+      margin: 24px auto 0;
+      border: 1px solid var(--theme-soft);
+    }
+
+    h4 {
+      text-align: center;
+      color: var(--primary-color);
+      font-weight: 800;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid #eee;
+      background: var(--input-bg);
+      font-family: inherit;
+    }
+
+    .form-control:focus {
+      background: var(--hover-input-bg);
+      border-color: var(--accent-color);
+      box-shadow: 0 4px 10px var(--theme-soft);
+      outline: none;
+    }
+
+    textarea.form-control { min-height: 90px; resize: vertical; }
+    .form-label { font-weight: 700; }
+
+    .order-summary {
+      background: var(--theme-soft);
+      border: 1px dashed var(--theme-primary);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 18px;
+      display: none;
+    }
+
+    .product-preview {
+      display: none;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 15px;
+      padding: 12px;
+      background: var(--background-color);
+      border-radius: 13px;
+    }
+
+    .product-preview img {
+      width: 75px;
+      height: 75px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #eee;
+    }
+
+    .product-preview strong { display: block; margin-bottom: 5px; }
+
+    .btn-confirm {
+      background: var(--accent-color);
+      color: white;
+      font-weight: 800;
+      border: 0;
+      padding: 13px 20px;
+      border-radius: 12px;
+      width: 100%;
+      transition: .2s;
+    }
+
+    .btn-confirm:hover:not(:disabled) {
+      background: var(--theme-accent);
+      transform: translateY(-2px);
+    }
+
+    .btn-confirm:disabled { opacity: .65; cursor: not-allowed; }
+
+    .home-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: min(calc(100% - 32px), 320px);
+      min-height: 46px;
+      margin: 18px auto 0;
+      padding: 10px 16px;
+      border: 1px solid var(--accent-color);
+      border-radius: 25px;
+      background: var(--primary-color);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .home-link:hover {
+      background: var(--accent-color);
+      color: white;
+    }
+
+    #statusAlert { display: none; border-radius: 12px; font-size: 14px; }
+    .required-note { color: #888; font-size: 12px; }
+
+    @media(max-width: 550px) {
+      #orderForm { margin: 18px 12px 0; padding: 18px; }
+    }
+  </style>
+    <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+  <a class="home-link" href="index.html">
+    <span>⌂</span>
+    <span>العودة إلى الصفحة الرئيسية</span>
+  </a>
+
+  <form id="orderForm" novalidate>
+    <h4 class="mb-3">📋 نموذج الطلب</h4>
+    <p class="text-center text-muted small">يرجى إدخال معلوماتك لتأكيد طلبك.</p>
+    <div id="statusAlert" class="alert" role="alert"></div>
+
+    <div class="product-preview" id="productPreview">
+      <img id="productImage" src="" alt="صورة المنتج" loading="lazy" decoding="async">
+      <div>
+        <strong id="previewName"></strong>
+        <span class="text-muted small" id="previewPrice"></span>
+      </div>
+    </div>
+
+    <div id="orderSummary" class="order-summary">
+      <div class="d-flex justify-content-between mb-2">
+        <strong>السعر الوحدوي:</strong>
+        <span><span id="unitPriceText">0</span> دج</span>
+      </div>
+      <div class="d-flex justify-content-between mb-2">
+        <strong>الكمية:</strong>
+        <span id="summaryQuantity">1</span>
+      </div>
+      <hr>
+      <div class="d-flex justify-content-between fw-bold">
+        <strong>الإجمالي التقديري:</strong>
+        <span class="text-danger"><span id="totalPriceText">0</span> دج</span>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="product" class="form-label">اسم المنتج أو العرض</label>
+      <input type="text" class="form-control" id="product" name="product" placeholder="أدخل اسم المنتج أو العرض أو اختر من القائمة" list="productsList" autocomplete="off" required>
+      <datalist id="productsList"></datalist>
+    </div>
+
+    <div class="mb-3">
+      <label for="name" class="form-label">الاسم الكامل</label>
+      <input type="text" class="form-control" id="name" name="name" placeholder="أدخل اسمك الكامل" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="phone" class="form-label">رقم الهاتف</label>
+      <input type="tel" class="form-control" id="phone" name="phone" placeholder="05 / 06 / 07 (10 أرقام)" pattern="^0[5-7][0-9]{8}$" title="رقم الهاتف يجب أن يتكون من 10 أرقام" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="wilaya" class="form-label">الولاية</label>
+      <select class="form-control" id="wilaya" name="wilaya" required>
+        <option value="">اختر ولايتك</option>
+        <option value="أدرار">أدرار</option>
+        <option value="الشلف">الشلف</option>
+        <option value="الأغواط">الأغواط</option>
+        <option value="أم البواقي">أم البواقي</option>
+        <option value="باتنة">باتنة</option>
+        <option value="بجاية">بجاية</option>
+        <option value="بسكرة">بسكرة</option>
+        <option value="بشار">بشار</option>
+        <option value="البليدة">البليدة</option>
+        <option value="البويرة">البويرة</option>
+        <option value="تمنراست">تمنراست</option>
+        <option value="تبسة">تبسة</option>
+        <option value="تلمسان">تلمسان</option>
+        <option value="تيارت">تيارت</option>
+        <option value="تيزي وزو">تيزي وزو</option>
+        <option value="الجزائر">الجزائر</option>
+        <option value="الجلفة">الجلفة</option>
+        <option value="جيجل">جيجل</option>
+        <option value="سطيف">سطيف</option>
+        <option value="سعيدة">سعيدة</option>
+        <option value="سكيكدة">سكيكدة</option>
+        <option value="سيدي بلعباس">سيدي بلعباس</option>
+        <option value="عنابة">عنابة</option>
+        <option value="قالمة">قالمة</option>
+        <option value="قسنطينة">قسنطينة</option>
+        <option value="المدية">المدية</option>
+        <option value="مستغانم">مستغانم</option>
+        <option value="المسيلة">المسيلة</option>
+        <option value="معسكر">معسكر</option>
+        <option value="ورقلة">ورقلة</option>
+        <option value="وهران">وهران</option>
+        <option value="البيض">البيض</option>
+        <option value="إليزي">إليزي</option>
+        <option value="برج بوعريريج">برج بوعريريج</option>
+        <option value="بومرداس">بومرداس</option>
+        <option value="الطارف">الطارف</option>
+        <option value="تندوف">تندوف</option>
+        <option value="تيسمسيلت">تيسمسيلت</option>
+        <option value="الوادي">الوادي</option>
+        <option value="خنشلة">خنشلة</option>
+        <option value="سوق أهراس">سوق أهراس</option>
+        <option value="تيبازة">تيبازة</option>
+        <option value="ميلة">ميلة</option>
+        <option value="عين الدفلى">عين الدفلى</option>
+        <option value="النعامة">النعامة</option>
+        <option value="عين تموشنت">عين تموشنت</option>
+        <option value="غرداية">غرداية</option>
+        <option value="غليزان">غليزان</option>
+        <option value="تميمون">تميمون</option>
+        <option value="برج باجي مختار">برج باجي مختار</option>
+        <option value="أولاد جلال">أولاد جلال</option>
+        <option value="بني عباس">بني عباس</option>
+        <option value="عين صالح">عين صالح</option>
+        <option value="عين قزام">عين قزام</option>
+        <option value="تقرت">تقرت</option>
+        <option value="جانت">جانت</option>
+        <option value="المغير">المغير</option>
+        <option value="المنيعة">المنيعة</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="delivery" class="form-label">طريقة التوصيل</label>
+      <select class="form-control" id="delivery" name="delivery" required>
+        <option value="">اختر طريقة التوصيل</option>
+        <option value="door">إلى باب المنزل</option>
+        <option value="office">إلى المكتب</option>
+      </select>
+    </div>
+
+    <div class="mb-3" id="address-group">
+      <label for="address" class="form-label">العنوان الكامل</label>
+      <textarea class="form-control" id="address" name="address" placeholder="أدخل العنوان بالتفصيل"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="quantity" class="form-label">الكمية المطلوبة</label>
+      <input type="number" class="form-control" id="quantity" name="quantity" min="1" value="1" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="notes" class="form-label">ملاحظات إضافية (اختياري)</label>
+      <textarea class="form-control" id="notes" name="notes" placeholder="المقاس، اللون، أو أي ملاحظة"></textarea>
+    </div>
+
+    <button type="submit" id="submitBtn" class="btn-confirm">
+      <span>تأكيد الطلب</span>
+    </button>
+  </form>
+
+  <script>
+    const API_URL = window.CHIKA_API_BASE;
+    const ORDERS_API_URL = `${API_URL}/orders`;
+    let unitPrice = 0;
+    let orderMeta = { id: "", type: "product", image: "" };
+    let catalogItems = [];
+
+    function formatMoney(value) {
+      return Number(value).toLocaleString("fr-FR");
+    }
+
+    function showStatus(type, message) {
+      const alertEl = document.getElementById("statusAlert");
+      alertEl.className = `alert alert-${type}`;
+      alertEl.textContent = message;
+      alertEl.style.display = "block";
+      alertEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function applySelectedItem(item) {
+      const preview = document.getElementById("productPreview");
+      const image = document.getElementById("productImage");
+
+      if (!item) {
+        return;
+      }
+
+      orderMeta.id = item.id || "";
+      orderMeta.type = item.type || "product";
+      orderMeta.image = item.image || "";
+      unitPrice = Number(item.price) > 0 ? Number(item.price) : 0;
+
+      if (item.image) {
+        image.src = item.image;
+        image.onerror = function() { preview.style.display = "none"; };
+        document.getElementById("previewName").textContent = item.name || "المنتج المطلوب";
+        document.getElementById("previewPrice").textContent = unitPrice > 0 ? formatMoney(unitPrice) + " دج" : "";
+        preview.style.display = "flex";
+      } else {
+        preview.style.display = "none";
+      }
+
+      updateSummary();
+    }
+
+    async function loadCatalogForAutocomplete() {
+      const datalist = document.getElementById("productsList");
+      if (!datalist) return;
+
+      const items = [];
+      try {
+        const res = await fetch(`${API_URL}/products`, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          const list = Array.isArray(data?.products) ? data.products : (Array.isArray(data) ? data : []);
+          list.forEach(p => {
+            if (p && p.name) {
+              items.push({
+                id: p.id || "",
+                type: "product",
+                name: String(p.name).trim(),
+                price: Number(p.price) || 0,
+                image: p.image || ""
+              });
+            }
+          });
+        }
+      } catch (_) {}
+
+      try {
+        const sRes = await fetch(`${API_URL}/settings`, { cache: "no-store" });
+        if (sRes.ok) {
+          const sData = await sRes.json();
+          const settings = sData?.settings || sData?.data || sData || {};
+          const offers = Array.isArray(settings.offers) ? settings.offers : [];
+          offers.forEach(o => {
+            if (o && o.active !== false && o.name) {
+              items.push({
+                id: o.id || "",
+                type: "offer",
+                name: String(o.name).trim(),
+                price: Number(o.offerPrice || o.price) || 0,
+                image: o.image || ""
+              });
+            }
+          });
+        }
+      } catch (_) {}
+
+      catalogItems = items;
+      datalist.innerHTML = "";
+      const seen = new Set();
+      catalogItems.forEach(item => {
+        const key = item.name.toLowerCase();
+        if (seen.has(key)) return;
+        seen.add(key);
+        const option = document.createElement("option");
+        option.value = item.name;
+        datalist.appendChild(option);
+      });
+    }
+
+    function handleProductInput() {
+      const val = document.getElementById("product").value.trim();
+      const preview = document.getElementById("productPreview");
+      if (!val) {
+        unitPrice = 0;
+        orderMeta = { id: "", type: "product", image: "" };
+        preview.style.display = "none";
+        updateSummary();
+        return;
+      }
+
+      const matched = catalogItems.find(item => item.name.toLowerCase() === val.toLowerCase());
+      if (matched) {
+        applySelectedItem(matched);
+      } else {
+        // Keep manual entry enabled even if not in catalog
+        document.getElementById("previewName").textContent = val;
+        if (!orderMeta.id && unitPrice === 0) {
+          preview.style.display = "none";
+        }
+        updateSummary();
+      }
+    }
+
+    function loadProductData() {
+      const params = new URLSearchParams(window.location.search);
+      const queryName = params.get("name") || params.get("product") || "";
+      const queryPrice = Number(params.get("price"));
+      const queryQuantity = Number(params.get("quantity"));
+      const queryImage = params.get("image") || "";
+
+      orderMeta.id = params.get("id") || "";
+      orderMeta.type = params.get("type") || "product";
+      orderMeta.image = queryImage;
+
+      const productField = document.getElementById("product");
+      const storedProduct = localStorage.getItem("selectedProduct");
+      if (queryName) productField.value = queryName;
+      else if (storedProduct) productField.value = storedProduct;
+
+      if (Number.isFinite(queryPrice) && queryPrice > 0) unitPrice = queryPrice;
+      if (Number.isInteger(queryQuantity) && queryQuantity > 0) {
+        document.getElementById("quantity").value = queryQuantity;
+      }
+
+      if (queryImage) {
+        const preview = document.getElementById("productPreview");
+        const image = document.getElementById("productImage");
+        image.src = queryImage;
+        image.onerror = function() { preview.style.display = "none"; };
+        document.getElementById("previewName").textContent = queryName || "المنتج المطلوب";
+        document.getElementById("previewPrice").textContent = unitPrice > 0 ? formatMoney(unitPrice) + " دج" : "";
+        preview.style.display = "flex";
+      }
+
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const quantityField = document.getElementById("quantity");
+      const qty = Math.max(1, parseInt(quantityField.value, 10) || 1);
+      const summary = document.getElementById("orderSummary");
+      document.getElementById("summaryQuantity").textContent = qty;
+
+      if (unitPrice > 0) {
+        summary.style.display = "block";
+        document.getElementById("unitPriceText").textContent = formatMoney(unitPrice);
+        document.getElementById("totalPriceText").textContent = formatMoney(unitPrice * qty);
+      } else {
+        summary.style.display = "none";
+      }
+    }
+
+    document.getElementById("quantity").addEventListener("input", updateSummary);
+    document.getElementById("product").addEventListener("input", handleProductInput);
+    document.getElementById("product").addEventListener("change", handleProductInput);
+
+    function checkDeliveryOption() {
+      const deliveryValue = document.getElementById("delivery").value;
+      const addressGroup = document.getElementById("address-group");
+      const addressField = document.getElementById("address");
+
+      if (deliveryValue === "door") {
+        addressGroup.style.display = "block";
+        addressField.disabled = false;
+        addressField.required = true;
+      } else if (deliveryValue === "office") {
+        addressGroup.style.display = "none";
+        addressField.required = false;
+        addressField.disabled = true;
+        addressField.value = "";
+      } else {
+        addressGroup.style.display = "block";
+        addressField.disabled = false;
+        addressField.required = false;
+      }
+    }
+
+    document.getElementById("delivery").addEventListener("change", checkDeliveryOption);
+
+    document.addEventListener("DOMContentLoaded", function() {
+      loadProductData();
+      checkDeliveryOption();
+      loadCatalogForAutocomplete();
+    });
+
+    document.getElementById("orderForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const productName = document.getElementById("product").value.trim();
+      const customerName = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const wilaya = document.getElementById("wilaya").value;
+      const delivery = document.getElementById("delivery").value;
+      const address = document.getElementById("address").value.trim();
+      const quantity = parseInt(document.getElementById("quantity").value, 10);
+      const notes = document.getElementById("notes").value.trim();
+
+      const phoneRegex = /^0[5-7][0-9]{8}$/;
+      const errors = [];
+
+      if (!productName) errors.push("أدخل اسم المنتج");
+      if (!customerName) errors.push("أدخل اسمك الكامل");
+      if (!phoneRegex.test(phone)) errors.push("رقم الهاتف غير صحيح");
+      if (!wilaya) errors.push("اختر ولايتك");
+      if (!delivery) errors.push("اختر طريقة التوصيل");
+      if (delivery === "door" && !address) errors.push("أدخل العنوان الكامل");
+      if (!Number.isInteger(quantity) || quantity < 1) errors.push("أدخل كمية صالحة");
+
+      if (errors.length) {
+        showStatus("danger", errors.join(" • "));
+        return;
+      }
+
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري إرسال الطلب...";
+
+      const totalPrice = unitPrice > 0 ? unitPrice * quantity : null;
+      const deliveryLabel = delivery === "door" ? "إلى باب المنزل" : "إلى المكتب";
+      const mergedNotes = [notes, `التوصيل: ${deliveryLabel}`].filter(Boolean).join(" | ");
+
+      try {
+        const res = await fetch(ORDERS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            customerName,
+            phone,
+            wilaya,
+            delivery,
+            address: delivery === "door" ? address : deliveryLabel,
+            notes: mergedNotes,
+            items: [{
+              id: orderMeta.id || undefined,
+              type: orderMeta.type,
+              name: productName,
+              quantity,
+              price: unitPrice || undefined,
+              image: orderMeta.image || undefined
+            }],
+            totalPrice
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.message || "تعذر إرسال الطلب");
+
+        showStatus("success", data.message || "تم إرسال طلبك بنجاح! سنتواصل معك قريباً.");
+        localStorage.removeItem("selectedProduct");
+        submitBtn.textContent = "تم إرسال الطلب بنجاح";
+        submitBtn.disabled = true;
+      } catch (err) {
+        showStatus("danger", err.message || "حدث خطأ أثناء إرسال الطلب");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "إعادة إرسال الطلب";
+      }
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="performance.js" defer></script>
+</body>
+</html>

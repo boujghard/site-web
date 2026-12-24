@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <script src="config.js"></script>
+
+    <title>Chika Kids | الفئة</title>
+
+    <meta
+        name="description"
+        content="تصفح منتجات Chika Kids"
+    >
+
+    <link
+        rel="icon"
+        href="images2/html.gnn.png"
+    >
+
+    <!-- Tajawal -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap RTL -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+    <script src="theme.js"></script>
+
+    <style>
+
+        :root {
+
+            --primary: #292826;
+
+            --pink: #ff4f91;
+
+            --pink-dark: #e52d70;
+
+            --blue: #65b7e8;
+
+            --yellow: #ffd45c;
+
+            --cream: #fff8f2;
+
+            --light-pink: var(--theme-soft, #fff0f6);
+
+        }
+
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family: "Tajawal", sans-serif;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #fff8f2 0%,
+                    #ffffff 100%
+                );
+
+            color: var(--primary);
+
+            min-height: 100vh;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar-custom {
+
+            background: #ffffff;
+
+            border-bottom:
+                1px solid #f1e6eb;
+
+            padding:
+                15px 20px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+            box-shadow:
+                0 2px 12px rgba(
+                    0,
+                    0,
+                    0,
+                    0.04
+                );
+        }
+
+
+        .brand {
+
+            text-decoration: none;
+
+            color: var(--primary);
+
+            font-size: 1.35rem;
+
+            font-weight: 800;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+        }
+
+
+        .brand img {
+
+            width: 42px;
+
+            height: 42px;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+        }
+
+
+        .brand-highlight {
+
+            color: var(--pink);
+        }
+
+
+        .back-btn {
+
+            text-decoration: none;
+
+            color: var(--primary);
+
+            border:
+                1px solid #eeeeee;
+
+            background: #ffffff;
+
+            padding:
+                9px 16px;
+
+            border-radius: 12px;
+
+            font-weight: 700;
+
+            transition: 0.2s;
+        }
+
+
+        .back-btn:hover {
+
+            color: #ffffff;
+
+            background: var(--pink);
+
+            border-color: var(--pink);
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .category-header {
+
+            text-align: center;
+
+            padding:
+                50px 20px 30px;
+        }
+
+
+        .category-image {
+
+            width: 110px;
+
+            height: 110px;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+
+            border:
+                5px solid #ffffff;
+
+            box-shadow:
+                0 8px 25px rgba(
+                    0,
+                    0,
+                    0,
+                    0.10
+                );
+
+            margin-bottom: 18px;
+        }
+
+
+        .category-title {
+
+            font-size:
+                clamp(
+                    1.7rem,
+                    4vw,
+                    2.4rem
+                );
+
+            font-weight: 800;
+
+            margin-bottom: 8px;
+        }
+
+
+        .category-subtitle {
+
+            color: #777;
+
+            font-size: 1rem;
+
+            margin: 0;
+        }
+
+
+        /* =====================================================
+           PRODUCTS
+        ===================================================== */
+
+        .products-container {
+
+            max-width: 1200px;
+
+            margin:
+                0 auto;
+
+            padding:
+                20px;
+        }
+
+
+        .products-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fill,
+                    minmax(
+                        220px,
+                        1fr
+                    )
+                );
+
+            gap: 22px;
+        }
+
+
+        .product-card {
+
+            background: #ffffff;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 7px 25px rgba(
+                    0,
+                    0,
+                    0,
+                    0.06
+                );
+
+            border:
+                1px solid #f4edf0;
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+
+        .product-card:hover {
+
+            transform:
+                translateY(-5px);
+
+            box-shadow:
+                0 14px 30px rgba(
+                    0,
+                    0,
+                    0,
+                    0.10
+                );
+        }
+
+
+        .product-image-wrapper {
+
+            width: 100%;
+
+            aspect-ratio: 1 / 1;
+
+            overflow: hidden;
+
+            background: var(--light-pink);
+        }
+
+
+        .product-image {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            transition:
+                transform 0.3s ease;
+        }
+
+
+        .product-card:hover
+        .product-image {
+
+            transform:
+                scale(1.04);
+        }
+
+
+        .product-info {
+
+            padding: 17px;
+        }
+
+
+        .product-name {
+
+            font-size: 1.05rem;
+
+            font-weight: 700;
+
+            margin-bottom: 10px;
+
+            min-height: 48px;
+        }
+
+
+        .product-description {
+
+            color: #777;
+
+            font-size: 0.9rem;
+
+            line-height: 1.7;
+
+            margin-bottom: 12px;
+        }
+
+
+        .product-price {
+
+            color: var(--pink-dark);
+
+            font-size: 1.15rem;
+
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           EMPTY
+        ===================================================== */
+
+        .empty-state {
+
+            text-align: center;
+
+            padding:
+                70px 20px;
+
+            background: #ffffff;
+
+            border-radius: 20px;
+
+            border:
+                1px dashed #e7dce1;
+        }
+
+
+        .empty-state i {
+
+            font-size: 3rem;
+
+            color: var(--pink);
+
+            display: block;
+
+            margin-bottom: 15px;
+        }
+
+
+        .empty-state h3 {
+
+            font-weight: 800;
+
+            margin-bottom: 8px;
+        }
+
+
+        .empty-state p {
+
+            color: #777;
+
+            margin: 0;
+        }
+
+
+        /* =====================================================
+           LOADING
+        ===================================================== */
+
+        .loading {
+
+            text-align: center;
+
+            padding: 60px 20px;
+
+            color: #777;
+        }
+
+
+        .loading .spinner-border {
+
+            color: var(--pink);
+
+            margin-bottom: 15px;
+        }
+
+
+        /* =====================================================
+           ERROR
+        ===================================================== */
+
+        .error-state {
+
+            text-align: center;
+
+            padding: 50px 20px;
+
+            color: #b42318;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+
+            margin-top: 60px;
+
+            padding:
+                25px 20px;
+
+            text-align: center;
+
+            color: #777;
+
+            background: #ffffff;
+
+            border-top:
+                1px solid #f1e6eb;
+        }
+
+
+        @media (max-width: 576px) {
+
+            .products-grid {
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        minmax(0, 1fr)
+                    );
+
+                gap: 12px;
+            }
+
+
+            .product-info {
+
+                padding: 12px;
+            }
+
+
+            .product-name {
+
+                font-size: 0.95rem;
+
+                min-height: auto;
+            }
+
+
+            .product-description {
+
+                font-size: 0.82rem;
+            }
+
+
+            .product-price {
+
+                font-size: 1rem;
+            }
+
+        }
+
+    
+
+        /* =====================================================
+           نفس هيكل بطاقة المنتج في الصفحة الرئيسية
+           ===================================================== */
+
+        .product-card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            border: 1px solid rgba(65,48,40,.08);
+            border-radius: 23px;
+            overflow: hidden;
+            box-shadow: 0 7px 25px rgba(49,36,29,.055);
+            transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 20px 42px rgba(49,36,29,.12);
+            border-color: rgba(201,164,92,.35);
+        }
+
+        .product-image-link {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .product-image-wrapper {
+            height: 280px;
+            aspect-ratio: auto;
+            position: relative;
+            overflow: hidden;
+            background: #fbf6f2;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .55s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.055);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 2;
+            padding: 5px 10px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #d987a1, #c96b8b);
+            color: #fff;
+            font-size: .78rem;
+            font-weight: 800;
+            box-shadow: 0 5px 14px rgba(201,107,139,.2);
+        }
+
+        .product-info {
+            display: flex;
+            flex: 1 1 auto;
+            flex-direction: column;
+            padding: 19px 19px 20px;
+            min-width: 0;
+        }
+
+        .product-info h3 {
+            color: var(--primary);
+            font-size: 1.05rem;
+            font-weight: 900;
+            line-height: 1.5;
+            margin: 0 0 7px;
+            min-height: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .product-description {
+            color: #777;
+            font-size: .9rem;
+            line-height: 1.8;
+            margin: 0 0 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .product-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 14px;
+        }
+
+        .product-price {
+            width: 100%;
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 12px;
+            border: 1px solid #f7d9e4;
+            border-radius: 13px;
+            background: #fff5f8;
+            color: var(--pink-dark);
+            font-size: 1.15rem;
+            font-weight: 900;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .product-price small {
+            color: #a84b70;
+            font-size: .82rem;
+            font-weight: 800;
+        }
+
+        .product-order-now,
+        .product-add-cart {
+            display: inline-flex;
+            flex: 1 1 120px;
+            min-height: 42px;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            border: 0;
+            border-radius: 12px;
+            padding: 10px 12px;
+            background: linear-gradient(135deg, #ff4f91, #e52d70);
+            color: #fff !important;
+            font-family: inherit;
+            font-size: .9rem;
+            font-weight: 800;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+            box-shadow: 0 7px 18px rgba(229,45,112,.15);
+            transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+
+        .product-add-cart {
+            background: #292826;
+            box-shadow: none;
+        }
+
+        .product-order-now:hover,
+        .product-add-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(229,45,112,.2);
+        }
+
+        .product-add-cart:hover {
+            background: #44413e;
+        }
+
+        .product-view {
+            width: 40px;
+            height: 40px;
+            flex: 0 0 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #fbf0f2;
+            color: var(--pink-dark);
+            text-decoration: none;
+            transition: .25s ease;
+        }
+
+        .product-view:hover {
+            background: var(--pink-dark);
+            color: #fff;
+            transform: translateX(-3px);
+        }
+
+        @media (max-width: 576px) {
+            .product-image-wrapper {
+                height: auto;
+                aspect-ratio: 1 / 1;
+            }
+
+            .product-info {
+                padding: 13px 11px 14px;
+            }
+
+            .product-info h3 {
+                font-size: .94rem;
+                line-height: 1.45;
+            }
+
+            .product-description {
+                font-size: .8rem;
+                line-height: 1.6;
+            }
+
+            .product-bottom {
+                gap: 8px;
+            }
+
+            .product-price {
+                font-size: 1rem;
+                padding: 8px 7px;
+            }
+
+            .product-order-now,
+            .product-add-cart {
+                flex-basis: 100%;
+                width: 100%;
+                font-size: .82rem;
+                min-height: 39px;
+            }
+
+            .product-view {
+                width: 100%;
+                height: 38px;
+                flex-basis: 100%;
+                border-radius: 11px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .products-grid { gap: 9px; }
+            .product-info { padding-inline: 9px; }
+        }
+
+
+        .product-fullscreen-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 4000;
+            background: rgba(24, 20, 18, .72);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .28s ease, visibility .28s ease;
+        }
+        .product-fullscreen-modal.open { opacity: 1; visibility: visible; }
+        .product-fullscreen-dialog {
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(180deg, var(--cream) 0%, #fff7f2 100%);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .product-fullscreen-topbar {
+            min-height: 76px;
+            padding: 14px 26px;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-shrink: 0;
+        }
+        .product-fullscreen-brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 16px; }
+        .product-fullscreen-actions-top { display: flex; align-items: center; gap: 10px; }
+        .product-fullscreen-btn {
+            border: 1px solid rgba(255,255,255,.18);
+            background: rgba(255,255,255,.1);
+            color: #fff;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+        .product-fullscreen-btn:hover { background: var(--pink-dark); border-color: var(--pink-dark); }
+        .product-fullscreen-body { flex: 1; overflow-y: auto; padding: 34px 26px 48px; }
+        .product-fullscreen-grid {
+            max-width: 1220px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+            gap: 40px;
+            align-items: start;
+        }
+        .product-fullscreen-media {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            border: 1px solid rgba(65,48,40,.1);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 14px 38px rgba(55, 39, 31, .09);
+            aspect-ratio: 4 / 3;
+        }
+        .product-fullscreen-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .product-fullscreen-details {
+            background: #fff;
+            border: 1px solid rgba(65,48,40,.1);
+            border-radius: 28px;
+            padding: 32px;
+            box-shadow: 0 14px 38px rgba(55, 39, 31, .09);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .product-fullscreen-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .product-fullscreen-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--light-pink);
+            color: var(--pink-dark);
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .product-fullscreen-title { margin: 0; font-size: clamp(26px, 3.6vw, 40px); font-weight: 900; color: var(--primary); line-height: 1.25; }
+        .product-fullscreen-price {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 8px;
+            padding: 14px 22px;
+            border-radius: 18px;
+            background: #fff5f8;
+            color: var(--pink-dark);
+            font-size: 30px;
+            font-weight: 900;
+            width: fit-content;
+        }
+        .product-fullscreen-price small { font-size: 14px; color: #777; font-weight: 700; }
+        .product-fullscreen-desc-box { border-top: 1px solid rgba(65,48,40,.1); padding-top: 18px; }
+        .product-fullscreen-desc-box h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; color: var(--primary); }
+        .product-fullscreen-desc { margin: 0; font-size: 15px; color: var(--primary); line-height: 2; white-space: pre-line; }
+        .product-fullscreen-cta { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .product-fullscreen-loading { max-width: 600px; margin: 90px auto; text-align: center; color: #777; font-weight: 700; }
+        .btn-modal-primary {
+            min-height: 48px;
+            border-radius: 50px;
+            padding: 12px 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 800;
+            border: 0;
+            background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .btn-modal-dark {
+            min-height: 48px;
+            border-radius: 50px;
+            padding: 12px 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 800;
+            border: 0;
+            background: var(--primary);
+            color: #fff;
+            cursor: pointer;
+        }
+        @media(max-width:950px) {
+            .product-fullscreen-grid { grid-template-columns: 1fr; gap: 24px; }
+            .product-fullscreen-media { position: static; }
+        }
+        @media(max-width:700px) {
+            .product-fullscreen-body { padding: 18px 14px 32px; }
+            .product-fullscreen-details { padding: 20px; }
+            .product-fullscreen-cta { grid-template-columns: 1fr; }
+        }
+
+    </style>
+
+    <link rel="stylesheet" href="responsive.css">
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar-custom">
+
+    <div
+        class="container-fluid d-flex align-items-center justify-content-between"
+    >
+
+        <a
+            href="index.html"
+            class="brand"
+        >
+
+            <img
+                id="navbarLogo"
+                src="images2/html.gnn.jpg"
+                alt="Chika Kids"
+             loading="eager" decoding="async">
+
+            <span>
+
+                Chika
+                <span class="brand-highlight">
+                    Kids
+                </span>
+
+            </span>
+
+        </a>
+
+
+        <a
+            href="index.html"
+            class="back-btn"
+        >
+
+            <i class="bi bi-arrow-right"></i>
+
+            العودة للرئيسية
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     CATEGORY HEADER
+===================================================== -->
+
+<header class="category-header">
+
+    <div id="categoryHeader">
+
+        <div class="loading">
+
+            <div
+                class="spinner-border"
+                role="status"
+            ></div>
+
+            <div>
+                جاري تحميل الفئة...
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     PRODUCTS
+===================================================== -->
+
+<main class="products-container">
+
+    <div id="productsContainer">
+
+        <div class="loading">
+
+            <div
+                class="spinner-border"
+                role="status"
+            ></div>
+
+            <div>
+                جاري تحميل المنتجات...
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+
+
+<div id="productFullscreenModal" class="product-fullscreen-modal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle" hidden>
+    <div class="product-fullscreen-dialog">
+        <div class="product-fullscreen-topbar">
+            <div class="product-fullscreen-brand">
+                <i class="bi bi-bag-heart-fill" style="color:var(--pink);"></i>
+                <span id="modalProductTopTitle">تفاصيل المنتج</span>
+            </div>
+            <div class="product-fullscreen-actions-top">
+                <button id="modalRefreshProduct" class="product-fullscreen-btn" type="button" title="إعادة جلب بيانات المنتج">
+                    <i class="bi bi-arrow-clockwise"></i> تحديث
+                </button>
+                <button id="closeProductFullscreen" class="product-fullscreen-btn" type="button" aria-label="إغلاق تفاصيل المنتج">
+                    <i class="bi bi-x-lg"></i> إغلاق
+                </button>
+            </div>
+        </div>
+        <div id="productFullscreenBody" class="product-fullscreen-body"></div>
+    </div>
+</div>
+
+<footer>
+
+    <div>
+        © Chika Kids
+    </div>
+
+</footer>
+
+
+
+<script>
+
+const API_BASE =
+    window.CHIKA_API_BASE;
+
+
+// =====================================================
+// الحصول على slug من URL
+// =====================================================
+
+function getCategorySlug() {
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+    return params.get("slug");
+}
+
+
+// =====================================================
+// جلب الفئة
+// =====================================================
+
+function applyStoreBrandingFromSettings(settings = {}) {
+    const navbar = settings?.navbar || {};
+    const header = settings?.header || {};
+    const footer = settings?.footer || {};
+
+    const storeName = String(navbar.brandName || navbar.brand || header.brand || "Chika Kids").trim();
+    const rawLogo = navbar.logo || settings?.store?.logo || header.logo || "images2/html.gnn.jpg";
+    const logoUrl = typeof rawLogo === "object"
+        ? (rawLogo.url || rawLogo.src || rawLogo.path || "images2/html.gnn.jpg")
+        : rawLogo;
+
+    const logoEl = document.getElementById("navbarLogo");
+    if (logoEl && logoUrl) {
+        logoEl.src = logoUrl;
+        logoEl.alt = storeName;
+        logoEl.onerror = function () {
+            this.onerror = null;
+            this.src = "images2/html.gnn.jpg";
+        };
+    }
+
+    const brandSpan = document.querySelector(".brand > span");
+    if (brandSpan && storeName) {
+        const parts = storeName.split(/\s+/);
+        const hasCustomHighlight = navbar.brandHighlight !== undefined && navbar.brandHighlight !== "";
+        const mainBrand = hasCustomHighlight ? storeName : (parts.length > 1 ? parts.slice(0, -1).join(" ") : storeName);
+        const highlightBrand = hasCustomHighlight ? navbar.brandHighlight : (parts.length > 1 ? parts[parts.length - 1] : "");
+        brandSpan.innerHTML = highlightBrand
+            ? `${escapeHtml(mainBrand)} <span class="brand-highlight">${escapeHtml(highlightBrand)}</span>`
+            : escapeHtml(mainBrand);
+    }
+
+    const footerEl = document.querySelector("footer > div");
+    if (footerEl) {
+        footerEl.textContent = footer.copyright || `© ${storeName}`;
+    }
+}
+
+async function loadCategory() {
+
+    const slug =
+        getCategorySlug();
+
+
+    if (!slug) {
+
+        showError(
+            "لم يتم تحديد الفئة."
+        );
+
+        return;
+    }
+
+
+    try {
+        const themeRes = await fetch(`${API_BASE}/settings`, { cache: "no-store" });
+        if (themeRes.ok) {
+            const themeData = await themeRes.json();
+            const settings = themeData?.settings || themeData?.data || themeData || {};
+            const theme = settings?.theme;
+            if (theme) {
+                if (typeof window.applyTheme === "function") {
+                    window.applyTheme(theme);
+                } else if (window.ChikaTheme && typeof window.ChikaTheme.applyTheme === "function") {
+                    window.ChikaTheme.applyTheme(theme);
+                }
+            }
+            applyStoreBrandingFromSettings(settings);
+        }
+    } catch (_) {}
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_BASE}/categories/slug/${encodeURIComponent(slug)}`
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (
+            !response.ok ||
+            !data.success ||
+            !data.category
+        ) {
+
+            throw new Error(
+                data.message ||
+                "الفئة غير موجودة"
+            );
+        }
+
+
+        renderCategory(
+            data.category
+        );
+
+
+        await loadProducts(
+            data.category.id
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "Category error:",
+            error
+        );
+
+        showError(
+            error.message ||
+            "حدث خطأ أثناء تحميل الفئة"
+        );
+    }
+}
+
+
+// =====================================================
+// عرض بيانات الفئة
+// =====================================================
+
+function renderCategory(category) {
+
+    const currentBrand = document.querySelector(".brand > span")?.textContent?.trim() || "Chika Kids";
+    document.title =
+        `${currentBrand} | ${category.name}`;
+
+
+    const header =
+        document.getElementById(
+            "categoryHeader"
+        );
+
+
+    header.innerHTML = `
+
+        ${
+            category.image
+            ? `
+                <img
+                    class="category-image"
+                    src="${escapeHtml(category.image)}"
+                    alt="${escapeHtml(category.alt_text || category.name)}"
+                 loading="lazy" decoding="async">
+            `
+            : ""
+        }
+
+        <h1 class="category-title">
+
+            ${escapeHtml(category.name)}
+
+        </h1>
+
+        <p class="category-subtitle">
+
+            ${escapeHtml(
+                category.button_text ||
+                "تصفح منتجات هذه الفئة"
+            )}
+
+        </p>
+
+    `;
+}
+
+
+// =====================================================
+// جلب منتجات الفئة
+// =====================================================
+
+async function loadProducts(categoryId) {
+
+    const container =
+        document.getElementById(
+            "productsContainer"
+        );
+
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_BASE}/products/category/${categoryId}`
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (
+            !response.ok ||
+            !data.success
+        ) {
+
+            throw new Error(
+                data.message ||
+                "تعذر تحميل المنتجات"
+            );
+        }
+
+
+        const products = data.products || [];
+        window.__categoryProducts = products;
+
+        renderProducts(products);
+
+        setupProductCartButtons(products);
+        setupProductViewButtons(products);
+
+
+    } catch (error) {
+
+        console.error(
+            "Products error:",
+            error
+        );
+
+        showError(
+            error.message ||
+            "حدث خطأ أثناء تحميل المنتجات"
+        );
+    }
+}
+
+
+// =====================================================
+// عرض المنتجات
+// =====================================================
+
+function renderProducts(products) {
+
+    const container =
+        document.getElementById(
+            "productsContainer"
+        );
+
+
+    if (!products.length) {
+
+        container.innerHTML = `
+
+            <div class="empty-state">
+
+                <i class="bi bi-bag-x"></i>
+
+                <h3>
+                    لا توجد منتجات في هذه الفئة حاليًا
+                </h3>
+
+                <p>
+                    سيتم إضافة منتجات جديدة قريبًا
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    container.innerHTML = `
+
+        <div class="products-grid">
+
+            ${products
+                .map(product =>
+                    createProductCard(product)
+                )
+                .join("")
+            }
+
+        </div>
+
+    `;
+}
+
+
+// =====================================================
+// بطاقة المنتج
+// =====================================================
+
+function createProductCard(product) {
+
+    const id = product.id;
+    const name = product.name || "منتج";
+    const image = product.image || "images2/placeholder.jpg";
+    const price = product.price ?? "";
+    const description = product.description || "";
+
+    const detailsUrl =
+        `product-details.html?id=${encodeURIComponent(id)}`;
+
+    const orderUrl =
+        `demande.html?type=product&id=${encodeURIComponent(id)}` +
+        `&name=${encodeURIComponent(name)}` +
+        `&price=${encodeURIComponent(price)}` +
+        `&image=${encodeURIComponent(image)}`;
+
+    return `
+
+        <article class="product-card">
+
+            <a class="product-image-link" href="${detailsUrl}">
+
+                <div class="product-image-wrapper">
+
+                    <img
+                        class="product-image"
+                        src="${escapeHtml(image)}"
+                        alt="${escapeHtml(name)}"
+                        loading="lazy"
+                        onerror="this.src='images2/placeholder.jpg'"
+                    >
+
+                    <span class="product-badge">
+                        مميز
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <div class="product-info">
+
+                <h3>
+                    ${escapeHtml(name)}
+                </h3>
+
+
+
+
+
+                <div class="product-bottom">
+
+                    <div class="product-price">
+
+                        ${formatPrice(price)}
+
+                        <small>دج</small>
+
+                    </div>
+
+
+                    <a class="product-order-now" href="${orderUrl}">
+                        <i class="bi bi-bag-check"></i>
+                        اطلب الآن
+                    </a>
+
+
+                    <button
+                        class="product-add-cart"
+                        type="button"
+                        data-cart-product="${escapeHtml(String(id))}"
+                    >
+                        <i class="bi bi-cart-plus"></i>
+                        أضف للسلة
+                    </button>
+
+
+                    <button
+                        class="product-view"
+                        type="button"
+                        data-view-product="${escapeHtml(String(id))}"
+                        aria-label="عرض المنتج"
+                        title="عرض تفاصيل المنتج"
+                    >
+                        <i class="bi bi-arrow-left"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    `;
+}
+
+
+// =====================================================
+// إضافة المنتج إلى السلة - نفس نظام الصفحة الرئيسية
+// =====================================================
+
+function addProductToCart(product) {
+
+    let cart = [];
+
+    try {
+        cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    } catch {
+        cart = [];
+    }
+
+    if (!Array.isArray(cart)) cart = [];
+
+    const existing = cart.find(
+        item => String(item.id) === String(product.id)
+    );
+
+    if (existing) {
+        existing.quantity = Number(existing.quantity || 1) + 1;
+    } else {
+        cart.push({
+            ...product,
+            quantity: 1
+        });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+
+function setupProductCartButtons(products) {
+
+    const productsById = new Map(
+        products.map(product => [String(product.id), product])
+    );
+
+    document
+        .querySelectorAll("[data-cart-product]")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const product = productsById.get(
+                    String(button.dataset.cartProduct)
+                );
+
+                if (!product) return;
+
+                addProductToCart(product);
+
+                const originalContent = button.innerHTML;
+
+                button.innerHTML =
+                    '<i class="bi bi-check2"></i> أضيفت للسلة';
+
+                button.disabled = true;
+
+                setTimeout(() => {
+                    button.innerHTML = originalContent;
+                    button.disabled = false;
+                }, 1100);
+
+            });
+
+        });
+}
+
+
+// =====================================================
+// تنسيق السعر
+// =====================================================
+
+function formatPrice(price) {
+
+    const number =
+        Number(price);
+
+
+    if (Number.isNaN(number)) {
+
+        return escapeHtml(
+            String(price || "")
+        );
+    }
+
+
+    return new Intl.NumberFormat(
+        "ar-DZ"
+    ).format(number);
+}
+
+
+// =====================================================
+// حماية HTML
+// =====================================================
+
+function escapeHtml(value) {
+
+    return String(value ?? "")
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+}
+
+
+// =====================================================
+// عرض الخطأ
+// =====================================================
+
+function showError(message) {
+
+    document.getElementById(
+        "categoryHeader"
+    ).innerHTML = "";
+
+
+    document.getElementById(
+        "productsContainer"
+    ).innerHTML = `
+
+        <div class="error-state">
+
+            <i class="bi bi-exclamation-triangle fs-1"></i>
+
+            <h3>
+                حدث خطأ
+            </h3>
+
+            <p>
+                ${escapeHtml(message)}
+            </p>
+
+        </div>
+
+    `;
+}
+
+
+// =====================================================
+// تشغيل الصفحة
+// =====================================================
+
+
+let activeFullscreenProductId = null;
+
+async function fetchProductDetails(productId, fallbackProduct = null) {
+    try {
+        const response = await fetch(`${API_BASE}/products/${encodeURIComponent(productId)}`, { cache: "no-store" });
+        if (response.ok) {
+            const data = await response.json();
+            const fetched = data?.product || data?.data || (data && typeof data === "object" && data.id ? data : null);
+            if (fetched) return { ...fallbackProduct, ...fetched };
+        }
+    } catch (error) {
+        console.warn("FETCH PRODUCT DETAILS FALLBACK:", error);
+    }
+    return fallbackProduct;
+}
+
+function renderFullscreenProductContent(product) {
+    const body = document.getElementById("productFullscreenBody");
+    if (!body) return;
+    if (!product) {
+        body.innerHTML = `<div class="product-fullscreen-loading"><i class="bi bi-exclamation-circle" style="font-size:36px;color:var(--pink-dark);"></i><p class="mt-2">تعذر العثور على تفاصيل هذا المنتج.</p></div>`;
+        return;
+    }
+
+    const id = product.id ?? "";
+    const name = product.name || "منتج";
+    const image = product.image || "images2/html.gnn.jpg";
+    const price = product.price ?? "";
+    const category = product.category_name || product.category || "عام";
+    const description = product.description || "لا يوجد وصف إضافي لهذا المنتج حالياً.";
+    const isFeatured = Boolean(product.is_featured || product.featured);
+
+    const topTitle = document.getElementById("modalProductTopTitle");
+    if (topTitle) topTitle.textContent = name;
+
+    body.innerHTML = `
+        <div class="product-fullscreen-grid">
+            <div class="product-fullscreen-media">
+                <img src="${escapeHtml(image)}" alt="${escapeHtml(name)}" onerror="this.onerror=null;this.src='images2/html.gnn.png';" loading="lazy" decoding="async">
+            </div>
+            <div class="product-fullscreen-details">
+                <div class="product-fullscreen-meta">
+                    ${isFeatured ? `<span class="product-fullscreen-pill"><i class="bi bi-star-fill"></i> منتج مميز</span>` : ""}
+                    <span class="product-fullscreen-pill"><i class="bi bi-grid"></i> ${escapeHtml(category)}</span>
+                </div>
+                <h1 id="modalProductTitle" class="product-fullscreen-title">${escapeHtml(name)}</h1>
+                <div class="product-fullscreen-price">
+                    ${formatPrice(price)} <small>دج</small>
+                </div>
+                <div class="product-fullscreen-desc-box">
+                    <h2>الوصف الكامل للمنتج</h2>
+                    <p class="product-fullscreen-desc">${escapeHtml(description)}</p>
+                </div>
+                <div class="product-fullscreen-cta">
+                    <a class="btn-modal-primary" href="demande.html?type=product&id=${encodeURIComponent(id)}&name=${encodeURIComponent(name)}&price=${encodeURIComponent(price)}&image=${encodeURIComponent(image)}">
+                        <i class="bi bi-bag-check"></i> اطلب الآن
+                    </a>
+                    <button id="modalAddToCartBtn" class="btn-modal-dark" type="button">
+                        <i class="bi bi-cart-plus"></i> أضف إلى السلة
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+
+    document.getElementById("modalAddToCartBtn")?.addEventListener("click", () => {
+        addProductToCart({ id, name, price, image, quantity: 1 });
+        const btn = document.getElementById("modalAddToCartBtn");
+        if (btn) {
+            const original = btn.innerHTML;
+            btn.innerHTML = `<i class="bi bi-check2-circle"></i> تمت الإضافة`;
+            setTimeout(() => { btn.innerHTML = original; }, 1200);
+        }
+    });
+}
+
+async function openProductFullscreen(productId, forceRefresh = true) {
+    const modal = document.getElementById("productFullscreenModal");
+    const body = document.getElementById("productFullscreenBody");
+    if (!modal || !body) return;
+
+    activeFullscreenProductId = productId;
+    const list = Array.isArray(window.__categoryProducts) ? window.__categoryProducts : [];
+    const fallbackProduct = list.find(p => String(p.id) === String(productId)) || null;
+
+    modal.hidden = false;
+    requestAnimationFrame(() => modal.classList.add("open"));
+    document.body.style.overflow = "hidden";
+
+    if (fallbackProduct && !forceRefresh) {
+        renderFullscreenProductContent(fallbackProduct);
+    } else {
+        body.innerHTML = `<div class="product-fullscreen-loading"><div class="spinner-border" role="status"></div><p class="mt-3">جاري جلب صورة المنتج وكل المعلومات...</p></div>`;
+    }
+
+    const freshProduct = await fetchProductDetails(productId, fallbackProduct);
+    if (String(activeFullscreenProductId) === String(productId)) {
+        renderFullscreenProductContent(freshProduct);
+    }
+}
+
+function closeProductFullscreen() {
+    const modal = document.getElementById("productFullscreenModal");
+    if (!modal) return;
+    modal.classList.remove("open");
+    activeFullscreenProductId = null;
+    document.body.style.overflow = "";
+    setTimeout(() => {
+        if (!modal.classList.contains("open")) modal.hidden = true;
+    }, 280);
+}
+
+function setupProductViewButtons(products) {
+    document.querySelectorAll("[data-view-product]").forEach(button => {
+        button.addEventListener("click", () => {
+            openProductFullscreen(button.dataset.viewProduct, true);
+        });
+    });
+}
+
+function setupProductFullscreenModal() {
+    const modal = document.getElementById("productFullscreenModal");
+    document.getElementById("closeProductFullscreen")?.addEventListener("click", closeProductFullscreen);
+    document.getElementById("modalRefreshProduct")?.addEventListener("click", () => {
+        if (activeFullscreenProductId !== null) {
+            openProductFullscreen(activeFullscreenProductId, true);
+        }
+    });
+    modal?.addEventListener("click", (e) => {
+        if (e.target === modal) closeProductFullscreen();
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal && !modal.hidden) {
+            closeProductFullscreen();
+        }
+    });
+}
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => { setupProductFullscreenModal(); loadCategory(); }
+);
+
+</script>
+
+
+    <script src="performance.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="config.js"></script>
+    <script src="image-compressor.js"></script>
+    <title>إعدادات المتجر</title>
+    <link rel="icon" href="images2/html.gnn.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #292826;
+            --primary-light: #3b3936;
+            --accent: #ff4f91;
+            --accent-dark: #e52d70;
+            --blue: #65b7e8;
+            --green: #20b26b;
+            --yellow: #ffd45c;
+            --red: #dc3545;
+            --bg: #f5f6f8;
+            --card: #ffffff;
+            --text: #292826;
+            --muted: #777;
+            --border: #e7e7e7;
+            --radius: 18px;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--text); font-family: "Tajawal", sans-serif; }
+        button, input, textarea, select { font-family: inherit; }
+        .admin-header {
+            background: var(--primary); color: white; min-height: 72px; padding: 12px 22px;
+            display: flex; align-items: center; justify-content: space-between; gap: 20px;
+            position: sticky; top: 0; z-index: 1000; box-shadow: 0 3px 15px rgba(0,0,0,.12);
+        }
+        .brand-area { display: flex; align-items: center; gap: 13px; }
+        .brand-logo { width: 48px; height: 48px; object-fit: cover; border-radius: 13px; background: white; padding: 3px; }
+        .brand-title { margin: 0; font-size: 19px; font-weight: 800; }
+        .brand-subtitle { margin: 2px 0 0; font-size: 12px; opacity: .7; }
+        .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .header-actions a, .header-actions button {
+            border: 0; text-decoration: none; border-radius: 10px; padding: 9px 13px; font-weight: 700; font-size: 13px;
+        }
+        .btn-home { color: white; background: rgba(255,255,255,.1); }
+        .btn-save-top { color: white; background: var(--accent); }
+        .btn-logout { color: white; background: rgba(220,53,69,.25); }
+        .layout { display: grid; grid-template-columns: 245px minmax(0, 1fr); min-height: calc(100vh - 72px); }
+        .sidebar {
+            background: #fff; border-left: 1px solid var(--border); padding: 18px 12px;
+            position: sticky; top: 72px; height: calc(100vh - 72px); overflow-y: auto;
+        }
+        .sidebar-title { padding: 8px 13px 15px; color: var(--muted); font-size: 12px; font-weight: 800; }
+        .side-link {
+            width: 100%; display: flex; align-items: center; gap: 11px; border: 0; background: transparent;
+            padding: 11px 13px; margin-bottom: 3px; border-radius: 11px; color: #555; font-weight: 600;
+            text-align: right; cursor: pointer;
+        }
+        .side-link:hover, .side-link.active { background: #fff0f6; color: var(--accent-dark); }
+        .side-link i { width: 20px; font-size: 17px; }
+        .main { padding: 25px 25px 95px; min-width: 0; }
+        .page-title { margin-bottom: 22px; }
+        .page-title h1 { margin: 0; font-size: 27px; font-weight: 800; }
+        .page-title p { margin: 7px 0 0; color: var(--muted); }
+        .section { display: none; }
+        .section.active { display: block; }
+        .section-card {
+            background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 22px; margin-bottom: 20px; box-shadow: 0 3px 15px rgba(0,0,0,.025);
+        }
+        .section-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 15px;
+            margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+        }
+        .section-head h2 { margin: 0; font-size: 19px; font-weight: 800; }
+        .section-head p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+        .section-icon {
+            width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+            background: #fff0f6; color: var(--accent-dark); font-size: 19px;
+        }
+        .head-title { display: flex; align-items: center; gap: 12px; }
+        .form-label { font-size: 13px; font-weight: 800; margin-bottom: 7px; }
+        .form-control, .form-select { border-radius: 11px; min-height: 44px; border-color: #ddd; }
+        .form-control-color { width: 52px; padding: 4px; cursor: pointer; }
+        textarea.form-control { min-height: 110px; resize: vertical; }
+        .form-control:focus, .form-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,79,145,.1); }
+        .btn-main { border: 0; border-radius: 10px; background: var(--primary); color: white; padding: 10px 16px; font-weight: 700; }
+        .btn-main:hover { background: var(--primary-light); color: white; }
+        .btn-pink { border: 0; border-radius: 10px; background: var(--accent); color: white; padding: 10px 16px; font-weight: 700; }
+        .btn-pink:hover { background: var(--accent-dark); color: white; }
+        .btn-light-custom { border: 1px solid var(--border); border-radius: 10px; background: white; color: var(--text); padding: 9px 14px; font-weight: 700; }
+        .btn-danger-custom { border: 0; border-radius: 9px; background: #fff0f0; color: var(--red); padding: 8px 11px; font-weight: 700; }
+        .preview-box {
+            width: 150px; height: 110px; border: 2px dashed #ddd; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center; overflow: hidden; background: #fafafa; margin-bottom: 10px;
+        }
+        .preview-box img { width: 100%; height: 100%; object-fit: contain; }
+        .offers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+        .offer-home-card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+            box-shadow: 0 6px 22px rgba(41, 40, 38, .06); display: flex; flex-direction: column;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .offer-home-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(41, 40, 38, .11); }
+        .offer-home-media { position: relative; aspect-ratio: 4 / 3; background: #fff8f2; overflow: hidden; }
+        .offer-home-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .offer-discount-badge {
+            position: absolute; top: 12px; right: 12px; background: var(--accent); color: #fff;
+            font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(229, 45, 112, .25);
+        }
+        .offer-home-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+        .offer-home-title { margin: 0; font-size: 17px; font-weight: 800; color: var(--text); }
+        .offer-home-desc {
+            margin: 0; font-size: 13px; color: var(--muted); line-height: 1.65;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .offer-price-row { margin-top: auto; padding-top: 8px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+        .offer-price-new { font-size: 19px; font-weight: 800; color: var(--accent-dark); }
+        .offer-price-old { font-size: 13px; color: #999; text-decoration: line-through; }
+        .offer-home-actions {
+            padding: 12px 16px; border-top: 1px solid var(--border); background: #fcfbfa;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+        }
+        .offer-home-actions button { border: 0; border-radius: 10px; padding: 9px 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .sidebar-items { display: grid; gap: 10px; }
+        .sidebar-item {
+            display: grid; grid-template-columns: 45px 1fr 120px 100px 90px; gap: 10px;
+            align-items: center; padding: 12px; border: 1px solid var(--border); border-radius: 13px; background: #fff;
+        }
+        .drag-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 9px; background: #f5f5f5; color: #777; }
+        .faq-item { border: 1px solid var(--border); border-radius: 13px; padding: 14px; margin-bottom: 10px; }
+        .faq-top { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; margin-bottom: 10px; }
+        .feature-item { border: 1px solid var(--border); border-radius: 13px; padding: 14px; margin-bottom: 10px; }
+        .empty-state { text-align: center; padding: 50px 20px; color: #888; border: 2px dashed #ddd; border-radius: 15px; }
+        .loading { text-align: center; padding: 40px; color: #888; }
+        .toast-container { z-index: 2000; }
+        .save-bar {
+            position: fixed; bottom: 20px; left: 25px; right: 25px; max-width: 650px; margin: auto;
+            background: var(--primary); color: white; padding: 12px 16px; border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.22); display: flex; align-items: center; justify-content: space-between;
+            gap: 15px; z-index: 900;
+        }
+        .save-bar button { border: 0; background: var(--accent); color: white; border-radius: 9px; padding: 9px 16px; font-weight: 800; }
+        .save-bar button:disabled { opacity: .7; cursor: not-allowed; }
+        .modal-content { border: 0; border-radius: 18px; overflow: hidden; }
+        .modal-header { background: var(--primary); color: white; border: 0; }
+        .modal-header .btn-close { filter: invert(1); }
+        @media (max-width: 1100px) { .sidebar-item { grid-template-columns: 40px 1fr 100px 80px; } }
+        @media (max-width: 850px) {
+            .layout { display: block; }
+            .sidebar {
+                position: fixed; right: -280px; top: 72px; width: 270px; z-index: 1100;
+                transition: .25s; box-shadow: -5px 0 25px rgba(0,0,0,.15);
+            }
+            .sidebar.open { right: 0; }
+            .main { padding: 16px 16px 95px; }
+            .mobile-menu { display: inline-flex !important; }
+        }
+        @media (min-width: 851px) { .mobile-menu { display: none !important; } }
+        @media (max-width: 600px) {
+            .admin-header { padding: 10px 12px; }
+            .brand-subtitle { display: none; }
+            .brand-title { font-size: 15px; }
+            .section-card { padding: 15px; }
+            .sidebar-item { grid-template-columns: 40px 1fr; }
+            .save-bar { left: 10px; right: 10px; bottom: 10px; }
+        }
+    </style>
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+<header class="admin-header">
+    <div class="brand-area">
+        <button class="btn btn-dark mobile-menu" onclick="toggleSidebar()" style="border:0;">
+            <i class="bi bi-list"></i>
+        </button>
+        <img id="adminLogo" class="brand-logo" src="images2/html.gnn.png" alt="Logo" loading="eager" decoding="async">
+        <div>
+            <h1 class="brand-title" id="adminBrandTitle">إعدادات المتجر</h1>
+            <p class="brand-subtitle" id="adminBrandSubtitle">إدارة المتجر والمحتوى والمنتجات</p>
+        </div>
+    </div>
+    <div class="header-actions">
+        <a href="index.html" class="btn-home"><i class="bi bi-house"></i> المتجر</a>
+        <button class="btn-logout" onclick="logout()"><i class="bi bi-box-arrow-right"></i> خروج</button>
+    </div>
+</header>
+
+<div class="layout">
+    <aside class="sidebar" id="adminSidebar">
+        <div class="sidebar-title">أقسام لوحة الإعدادات</div>
+        <button class="side-link active" data-section="store" onclick="showSection('store', this)"><i class="bi bi-shop"></i> معلومات المتجر</button>
+        <button class="side-link" data-section="theme" onclick="showSection('theme', this)"><i class="bi bi-palette"></i> الألوان والمظهر</button>
+        <button class="side-link" data-section="sidebar" onclick="showSection('sidebar', this)"><i class="bi bi-list"></i> القائمة الجانبية</button>
+        <button class="side-link" data-section="homepage" onclick="showSection('homepage', this)"><i class="bi bi-window"></i> الصفحة الرئيسية</button>
+        <button class="side-link" data-section="offers" onclick="showSection('offers', this)"><i class="bi bi-tags"></i> العروض</button>
+        <button class="side-link" data-section="features" onclick="showSection('features', this)"><i class="bi bi-stars"></i> المميزات</button>
+        <button class="side-link" data-section="shipping" onclick="showSection('shipping', this)"><i class="bi bi-truck"></i> الشحن والدفع</button>
+        <button class="side-link" data-section="email" onclick="showSection('email', this)"><i class="bi bi-envelope-at"></i> إعدادات البريد</button>
+        <button class="side-link" data-section="contact" onclick="showSection('contact', this)"><i class="bi bi-telephone"></i> التواصل</button>
+        <button class="side-link" data-section="about" onclick="showSection('about', this)"><i class="bi bi-info-circle"></i> من نحن</button>
+        <button class="side-link" data-section="faq" onclick="showSection('faq', this)"><i class="bi bi-question-circle"></i> الأسئلة الشائعة</button>
+        <button class="side-link" data-section="privacy" onclick="showSection('privacy', this)"><i class="bi bi-shield-check"></i> الخصوصية</button>
+        <button class="side-link" data-section="admin-auth" onclick="showSection('admin-auth', this)"><i class="bi bi-person-lock"></i> حساب الأدمن</button>
+    </aside>
+
+    <main class="main">
+        <div class="page-title">
+            <h1>إعدادات المتجر</h1>
+            <p>تحكم في معلومات المتجر، المحتوى والتصميم من مكان واحد.</p>
+        </div>
+
+        <!-- STORE -->
+        <section class="section active" id="section-store">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-shop"></i></div>
+                        <div><h2>معلومات المتجر</h2><p>المعلومات الأساسية التي تظهر للزوار.</p></div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">اسم المتجر</label>
+                        <input id="storeName" class="form-control" placeholder="اسم المتجر">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">الوصف المختصر</label>
+                        <input id="storeSubtitle" class="form-control" placeholder="وصف مختصر للمتجر">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">وصف إضافي</label>
+                        <textarea id="storeDescription" class="form-control" placeholder="اكتب وصفًا عامًا عن المتجر..."></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">النص الإضافي في رأس الموقع</label>
+                        <input id="storeExtraText" class="form-control" placeholder="مثال: توصيل سريع لجميع المناطق">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">النص المتحرك</label>
+                        <input id="movingText" class="form-control" placeholder="النص الذي يظهر في الشريط المتحرك">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-image"></i></div>
+                        <div><h2>شعار المتجر</h2><p>الصورة المستخدمة كشعار للمتجر.</p></div>
+                    </div>
+                </div>
+                <div class="row align-items-end g-4">
+                    <div class="col-md-auto">
+                        <div class="preview-box"><img id="logoPreview" src="images2/html.gnn.png" alt="الشعار" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">اختيار الشعار</label>
+                        <input type="file" id="logoFile" class="form-control" accept="image/jpeg,image/png,image/webp" onchange="previewFile(this, 'logoPreview')"><small class="text-success d-block mt-1">سيتم ضغط الشعار تلقائياً قبل الرفع.</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- THEME -->
+        <section class="section" id="section-theme">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-palette"></i></div>
+                        <div>
+                            <h2>الألوان والمظهر</h2>
+                            <p>تخصيص ألوان الواجهة وتطبيقها مباشرة على <code>index.html</code>.</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-light-custom" onclick="resetThemeDefaults()">
+                        <i class="bi bi-arrow-counterclockwise"></i> استعادة الافتراضي
+                    </button>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">اللون الأساسي (Primary)</label>
+                        <div class="d-flex gap-2">
+                            <input type="color" id="themePrimaryPicker" class="form-control form-control-color" value="#ff4f91" oninput="syncColorPair('themePrimaryPicker','themePrimaryHex')">
+                            <input type="text" id="themePrimaryHex" class="form-control" value="#ff4f91" maxlength="7" oninput="syncColorPair('themePrimaryHex','themePrimaryPicker')">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">اللون الثانوي (Secondary)</label>
+                        <div class="d-flex gap-2">
+                            <input type="color" id="themeSecondaryPicker" class="form-control form-control-color" value="#282522" oninput="syncColorPair('themeSecondaryPicker','themeSecondaryHex')">
+                            <input type="text" id="themeSecondaryHex" class="form-control" value="#282522" maxlength="7" oninput="syncColorPair('themeSecondaryHex','themeSecondaryPicker')">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">لون التمييز والأزرار (Accent)</label>
+                        <div class="d-flex gap-2">
+                            <input type="color" id="themeAccentPicker" class="form-control form-control-color" value="#e52d70" oninput="syncColorPair('themeAccentPicker','themeAccentHex')">
+                            <input type="text" id="themeAccentHex" class="form-control" value="#e52d70" maxlength="7" oninput="syncColorPair('themeAccentHex','themeAccentPicker')">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">لون خلفية الموقع (Background)</label>
+                        <div class="d-flex gap-2">
+                            <input type="color" id="themeBgPicker" class="form-control form-control-color" value="#fffaf7" oninput="syncColorPair('themeBgPicker','themeBgHex')">
+                            <input type="text" id="themeBgHex" class="form-control" value="#fffaf7" maxlength="7" oninput="syncColorPair('themeBgHex','themeBgPicker')">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">لون النصوص (Text)</label>
+                        <div class="d-flex gap-2">
+                            <input type="color" id="themeTextPicker" class="form-control form-control-color" value="#302b28" oninput="syncColorPair('themeTextPicker','themeTextHex')">
+                            <input type="text" id="themeTextHex" class="form-control" value="#302b28" maxlength="7" oninput="syncColorPair('themeTextHex','themeTextPicker')">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">لون خلفية الشريط العلوي (Header BG)</label>
+                        <div class="d-flex gap-2">
+                            <input type="color" id="themeHeaderBgPicker" class="form-control form-control-color" value="#282522" oninput="syncColorPair('themeHeaderBgPicker','themeHeaderBgHex')">
+                            <input type="text" id="themeHeaderBgHex" class="form-control" value="#282522" maxlength="7" oninput="syncColorPair('themeHeaderBgHex','themeHeaderBgPicker')">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIDEBAR -->
+        <section class="section" id="section-sidebar">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-list"></i></div>
+                        <div><h2>القائمة الجانبية</h2><p>يمكنك تغيير الاسم والترتيب وإظهار أو إخفاء العناصر.</p></div>
+                    </div>
+                    <button class="btn-pink" onclick="addSidebarItem()"><i class="bi bi-plus-lg"></i> إضافة عنصر</button>
+                </div>
+                <div id="sidebarItems" class="sidebar-items"><div class="loading">جاري التحميل...</div></div>
+            </div>
+        </section>
+
+        <!-- HOMEPAGE -->
+        <section class="section" id="section-homepage">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-window"></i></div>
+                        <div><h2>واجهة الصفحة الرئيسية</h2><p>إعداد الصورة والعناوين الرئيسية.</p></div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">عنوان القسم الرئيسي</label>
+                        <input id="heroTitle" class="form-control" placeholder="العنوان الرئيسي">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">النص الرئيسي</label>
+                        <input id="heroText" class="form-control" placeholder="النص الذي يظهر أسفل العنوان">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">عنوان المنتجات</label>
+                        <input id="productsSectionTitle" class="form-control" placeholder="منتجاتنا">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">عنوان التصنيفات</label>
+                        <input id="categoriesSectionTitle" class="form-control" placeholder="التصنيفات">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-image"></i></div>
+                        <div><h2>الصورة الرئيسية</h2><p>الصورة الكبيرة المستخدمة في واجهة المتجر.</p></div>
+                    </div>
+                </div>
+                <div class="row align-items-end g-4">
+                    <div class="col-md-5">
+                        <div class="preview-box" style="width:100%;height:190px;"><img id="heroPreview" src="" alt="الصورة الرئيسية" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">اختيار الصورة</label>
+                        <input type="file" id="heroFile" class="form-control" accept="image/jpeg,image/png,image/webp" onchange="previewFile(this, 'heroPreview')"><small class="text-success d-block mt-1">سيتم ضغط صورة الواجهة تلقائياً قبل الرفع.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-megaphone"></i></div>
+                        <div><h2>الشريط الترويجي</h2><p>محتوى العرض أو الرسالة الترويجية.</p></div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">عنوان العرض</label>
+                        <input id="promoTitle" class="form-control" placeholder="عنوان العرض">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">نص الزر</label>
+                        <input id="promoButtonText" class="form-control" placeholder="تسوق الآن">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">وصف العرض</label>
+                        <textarea id="promoText" class="form-control"></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OFFERS -->
+        <section class="section" id="section-offers">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-tags"></i></div>
+                        <div><h2>العروض المستقلة</h2><p>بطاقات العروض مستقلة تماماً عن بطاقات المنتجات.</p></div>
+                    </div>
+                    <button class="btn-pink" onclick="openOfferModal()"><i class="bi bi-plus-lg"></i> إضافة بطاقة عرض</button>
+                </div>
+                <div id="offersContainer" class="offers-grid"><div class="empty-state" style="grid-column:1/-1">لا توجد عروض حالياً.</div></div>
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section class="section" id="section-features">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-stars"></i></div>
+                        <div><h2>مميزات المتجر</h2><p>النقاط التي تريد إبرازها للعملاء.</p></div>
+                    </div>
+                    <button class="btn-pink" onclick="addFeature()"><i class="bi bi-plus-lg"></i> إضافة ميزة</button>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">عنوان القسم</label>
+                        <input id="featuresSectionTitle" class="form-control" placeholder="لماذا نحن؟">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">الوصف الفرعي</label>
+                        <input id="featuresSectionSubtitle" class="form-control" placeholder="نحرص على تقديم تجربة تسوق مريحة.">
+                    </div>
+                </div>
+                <div id="featuresContainer"></div>
+            </div>
+        </section>
+
+        <!-- SHIPPING -->
+        <section class="section" id="section-shipping">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-truck"></i></div>
+                        <div><h2>الشحن والدفع</h2><p>معلومات الشحن وطرق الدفع المتوفرة.</p></div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">نص التوصيل</label>
+                        <input id="shippingText" class="form-control" placeholder="التوصيل إلى 58 ولاية">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">طريقة الدفع</label>
+                        <input id="paymentText" class="form-control" placeholder="الدفع عند الاستلام">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">تفاصيل إضافية للشحن</label>
+                        <textarea id="shippingDetails" class="form-control" placeholder="اكتب مدة التوصيل أو أي ملاحظات للعميل..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EMAIL SETTINGS -->
+        <section class="section" id="section-email">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-envelope-at"></i></div>
+                        <div>
+                            <h2>إعدادات البريد والإشعارات</h2>
+                            <p>تحديد بريد الإرسال، رمز قوقل السري للتطبيقات، وبريد استقبال الطلبات.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">بريد الإرسال (EMAIL_USER)</label>
+                        <input id="emailUser" type="email" class="form-control" placeholder="example@gmail.com">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">بريد استقبال الطلبات (ORDER_RECEIVER_EMAIL)</label>
+                        <input id="orderReceiverEmail" type="email" class="form-control" placeholder="orders@gmail.com">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">رمز قوقل السري للتطبيقات (EMAIL_PASS)</label>
+                        <div class="input-group">
+                            <input id="emailPass" type="password" class="form-control" autocomplete="new-password" data-lpignore="true" placeholder="أدخل رمز التطبيق المكوّن من 16 حرفاً (اتركه فارغاً للإبقاء على الحالي)">
+                            <button class="btn btn-light-custom" type="button" onclick="toggleEmailPass()">
+                                <i class="bi bi-eye" id="emailPassIcon"></i>
+                            </button>
+                        </div>
+                        <small class="text-muted">يتم استخدام هذا الرمز مع <code>EMAIL_USER</code> لإرسال إشعارات الطلبات عبر Gmail SMTP.</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section" id="section-contact">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-telephone"></i></div>
+                        <div><h2>معلومات التواصل</h2><p>تظهر للزوار في قسم اتصل بنا والشريط الجانبي.</p></div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6"><label class="form-label">رقم الهاتف</label><input id="contactPhone" class="form-control"></div>
+                    <div class="col-md-6"><label class="form-label">البريد الإلكتروني</label><input id="contactEmail" type="email" class="form-control"></div>
+                    <div class="col-md-6"><label class="form-label">واتساب</label><input id="contactWhatsapp" class="form-control"></div>
+                    <div class="col-md-6"><label class="form-label">العنوان</label><input id="contactAddress" class="form-control"></div>
+                    <div class="col-md-6"><label class="form-label">رابط Facebook</label><input id="contactFacebook" class="form-control"></div>
+                    <div class="col-md-6"><label class="form-label">رابط Instagram</label><input id="contactInstagram" class="form-control"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section" id="section-about">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-info-circle"></i></div>
+                        <div><h2>من نحن</h2><p>نبذة عن المتجر وصورته التعريفية.</p></div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-12"><label class="form-label">عنوان القسم</label><input id="aboutTitle" class="form-control"></div>
+                    <div class="col-12"><label class="form-label">النص التعريفي</label><textarea id="aboutText" class="form-control" rows="5"></textarea></div>
+                    <div class="col-md-5"><div class="preview-box" style="width:100%;height:190px;"><img id="aboutPreview" src="" alt="صورة من نحن" loading="lazy" decoding="async"></div></div>
+                    <div class="col-md-6 d-flex align-items-end">
+                        <div class="w-100">
+                            <label class="form-label">تغيير الصورة</label>
+                            <input type="file" id="aboutFile" class="form-control" accept="image/jpeg,image/png,image/webp" onchange="previewFile(this, 'aboutPreview')"><small class="text-success d-block mt-1">سيتم ضغط الصورة تلقائياً قبل الرفع.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section" id="section-faq">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-question-circle"></i></div>
+                        <div><h2>الأسئلة الشائعة</h2><p>إدارة الأسئلة والأجوبة المعروضة للعملاء.</p></div>
+                    </div>
+                    <button class="btn-pink" onclick="addFaq()"><i class="bi bi-plus-lg"></i> إضافة سؤال</button>
+                </div>
+                <div id="faqContainer"></div>
+            </div>
+        </section>
+
+        <!-- PRIVACY -->
+        <section class="section" id="section-privacy">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-shield-check"></i></div>
+                        <div><h2>سياسة الخصوصية</h2><p>محتوى صفحة الخصوصية والشروط.</p></div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-12"><label class="form-label">عنوان الصفحة</label><input id="privacyTitle" class="form-control"></div>
+                    <div class="col-12"><label class="form-label">محتوى السياسة</label><textarea id="privacyText" class="form-control" rows="8"></textarea></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN CREDENTIALS -->
+        <section class="section" id="section-admin-auth">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-person-lock"></i></div>
+                        <div>
+                            <h2>تعديل بيانات دخول الأدمن</h2>
+                            <p>تحديث اسم المستخدم وكلمة المرور مباشرة في قاعدة البيانات (يتطلب كلمة المرور الحالية).</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">اسم المستخدم الجديد</label>
+                        <input id="adminNewUsername" type="text" class="form-control" autocomplete="off" data-lpignore="true" placeholder="أدخل اسم المستخدم الجديد">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">كلمة المرور الحالية</label>
+                        <div class="input-group has-validation">
+                            <input id="adminCurrentPassword"
+                                   type="password"
+                                   class="form-control"
+                                   autocomplete="new-password"
+                                   data-lpignore="true"
+                                   readonly
+                                   onfocus="this.removeAttribute('readonly');"
+                                   placeholder="أدخل كلمة المرور الحالية"
+                                   oninput="clearCurrentPasswordStatus()">
+                            <button class="btn btn-light-custom" type="button" onclick="togglePasswordVisibility('adminCurrentPassword', 'adminCurrentPassIcon')">
+                                <i class="bi bi-eye" id="adminCurrentPassIcon"></i>
+                            </button>
+                        </div>
+                        <div id="currentPasswordStatus" class="small mt-1 d-none"></div>
+                        <small class="text-muted d-block mt-1">
+                            <i class="bi bi-shield-lock"></i> كلمة المرور المخزّنة مشفّرة بـ <strong>bcrypt</strong> ولا يمكن استرجاعها نصياً.
+                        </small>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">كلمة المرور الجديدة (اختياري إذا أردت تغيير الاسم فقط)</label>
+                        <div class="input-group">
+                            <input id="adminNewPassword"
+                                   type="password"
+                                   class="form-control"
+                                   autocomplete="new-password"
+                                   data-lpignore="true"
+                                   placeholder="6 أحرف على الأقل">
+                            <button class="btn btn-light-custom" type="button" onclick="togglePasswordVisibility('adminNewPassword', 'adminNewPassIcon')">
+                                <i class="bi bi-eye" id="adminNewPassIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">تأكيد كلمة المرور الجديدة</label>
+                        <input id="adminConfirmPassword"
+                               type="password"
+                               class="form-control"
+                               autocomplete="new-password"
+                               data-lpignore="true"
+                               placeholder="أعد إدخال كلمة المرور الجديدة">
+                    </div>
+                    <div class="col-12 mt-2">
+                        <small class="text-muted">بعد نجاح التحديث يتم حفظ التوكن الجديد تلقائياً دون الحاجة لتسجيل الخروج — استخدم زر «حفظ الإعدادات» الموحد بالأسفل.</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div class="save-bar">
+    <span>لا تنسَ حفظ التغييرات لتطبيقها على المتجر</span>
+    <button type="button" id="saveSettingsBtn" onclick="saveSettings()"><i class="bi bi-check2-circle"></i> حفظ الإعدادات</button>
+</div>
+
+<!-- Offer Modal -->
+<div class="modal fade" id="offerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="offerModalTitle">إضافة عرض جديد</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="offerIndex" value="-1">
+                <div class="mb-3">
+                    <label class="form-label">اسم العرض</label>
+                    <input id="offerName" class="form-control" placeholder="مثال: باقة التوفير">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">وصف العرض</label>
+                    <textarea id="offerDesc" class="form-control" rows="2"></textarea>
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <label class="form-label">السعر القديم (دج)</label>
+                        <input id="offerOldPrice" type="number" class="form-control" min="0">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">سعر العرض (دج)</label>
+                        <input id="offerNewPrice" type="number" class="form-control" min="0">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">رابط الصورة</label>
+                    <input id="offerImage" class="form-control" placeholder="images2/...">
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="offerActive" checked>
+                    <label class="form-check-label" for="offerActive">تفعيل العرض</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light-custom" data-bs-dismiss="modal">إلغاء</button>
+                <button type="button" class="btn btn-pink" onclick="saveOfferModal()">حفظ العرض</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast-container position-fixed top-0 start-0 p-3">
+    <div id="appToast" class="toast align-items-center text-bg-dark border-0" role="alert">
+        <div class="d-flex">
+            <div class="toast-body" id="appToastBody">تم الحفظ بنجاح</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const API_URL = String(window.CHIKA_API_BASE || "").replace(/\/+$/, "");
+const DEFAULT_THEME = {
+    primaryColor: "#ff4f91",
+    secondaryColor: "#282522",
+    accentColor: "#e52d70",
+    backgroundColor: "#fffaf7",
+    textColor: "#302b28",
+    headerBgColor: "#282522"
+};
+
+let currentSettings = {};
+let currentAdminUsername = "";
+let isSavingSettings = false;
+let sidebarItems = [];
+let offersList = [];
+let featuresList = [];
+let faqList = [];
+let offerModalInstance = null;
+
+function el(id) { return document.getElementById(id); }
+
+function setCurrentPasswordStatus(state, message = "") {
+    const input = el("adminCurrentPassword");
+    const status = el("currentPasswordStatus");
+    if (!input || !status) return;
+
+    input.classList.remove("is-valid", "is-invalid");
+    status.className = "small mt-1";
+
+    if (state === "valid") {
+        input.classList.add("is-valid");
+        status.classList.add("text-success");
+        status.innerHTML = `<i class="bi bi-check-circle-fill"></i> ${message || "تم التحقق من كلمة المرور الحالية بنجاح."}`;
+    } else if (state === "invalid") {
+        input.classList.add("is-invalid");
+        status.classList.add("text-danger");
+        status.innerHTML = `<i class="bi bi-exclamation-circle-fill"></i> ${message || "كلمة المرور الحالية غير صحيحة."}`;
+    } else {
+        status.classList.add("d-none");
+        status.textContent = "";
+    }
+}
+
+function clearCurrentPasswordStatus() {
+    setCurrentPasswordStatus("clear");
+}
+
+function showToast(msg, variant = false) {
+    const toastEl = el("appToast");
+    let bgClass = "text-bg-success";
+    if (variant === true || variant === "danger") bgClass = "text-bg-danger";
+    else if (variant === "info") bgClass = "text-bg-primary";
+    else if (variant === "warning") bgClass = "text-bg-warning";
+
+    toastEl.className = `toast align-items-center border-0 ${bgClass}`;
+    el("appToastBody").textContent = msg;
+    bootstrap.Toast.getOrCreateInstance(toastEl).show();
+}
+
+function isHexColor(v) { return typeof v === "string" && /^#[0-9A-Fa-f]{6}$/.test(v.trim()); }
+function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); }
+function syncColorPair(sourceId, targetId) {
+    const src = el(sourceId);
+    const dst = el(targetId);
+    if (!src || !dst) return;
+    if (isHexColor(src.value)) dst.value = src.value.trim();
+}
+function fillThemeForm(theme = {}) {
+    const t = { ...DEFAULT_THEME, ...(theme || {}) };
+    [
+        ["themePrimaryPicker", "themePrimaryHex", t.primaryColor],
+        ["themeSecondaryPicker", "themeSecondaryHex", t.secondaryColor],
+        ["themeAccentPicker", "themeAccentHex", t.accentColor],
+        ["themeBgPicker", "themeBgHex", t.backgroundColor],
+        ["themeTextPicker", "themeTextHex", t.textColor],
+        ["themeHeaderBgPicker", "themeHeaderBgHex", t.headerBgColor]
+    ].forEach(([p, h, val]) => {
+        const safe = isHexColor(val) ? val : "#000000";
+        if (el(p)) el(p).value = safe;
+        if (el(h)) el(h).value = safe;
+    });
+}
+function collectThemeFromForm() {
+    const read = (id, fb) => isHexColor(el(id)?.value) ? el(id).value.trim() : fb;
+    return {
+        primaryColor: read("themePrimaryHex", DEFAULT_THEME.primaryColor),
+        secondaryColor: read("themeSecondaryHex", DEFAULT_THEME.secondaryColor),
+        accentColor: read("themeAccentHex", DEFAULT_THEME.accentColor),
+        backgroundColor: read("themeBgHex", DEFAULT_THEME.backgroundColor),
+        textColor: read("themeTextHex", DEFAULT_THEME.textColor),
+        headerBgColor: read("themeHeaderBgHex", DEFAULT_THEME.headerBgColor)
+    };
+}
+function resetThemeDefaults() { fillThemeForm(DEFAULT_THEME); }
+
+function toggleEmailPass() {
+    const input = el("emailPass");
+    const icon = el("emailPassIcon");
+    if (!input || !icon) return;
+    if (input.type === "password") {
+        input.type = "text";
+        icon.className = "bi bi-eye-slash";
+    } else {
+        input.type = "password";
+        icon.className = "bi bi-eye";
+    }
+}
+
+function togglePasswordVisibility(inputId, iconId) {
+    const input = el(inputId);
+    const icon = el(iconId);
+    if (!input || !icon) return;
+    if (input.type === "password") {
+        input.type = "text";
+        icon.className = "bi bi-eye-slash";
+    } else {
+        input.type = "password";
+        icon.className = "bi bi-eye";
+    }
+}
+
+async function loadAdminProfile() {
+    const token = localStorage.getItem("adminToken") || "";
+    if (!token || !API_URL) return;
+    const endpoints = [`${API_URL}/admin/me`, `${API_URL}/auth/me`];
+    for (const url of endpoints) {
+        try {
+            const res = await fetch(url, {
+                headers: { "Authorization": `Bearer ${token}` }
+            });
+            if (!res.ok) continue;
+            const data = await res.json().catch(() => ({}));
+            const username = data?.admin?.username || data?.user?.username || data?.username || "";
+            if (username) {
+                currentAdminUsername = username.trim();
+                if (el("adminNewUsername") && !el("adminNewUsername").value) {
+                    el("adminNewUsername").value = currentAdminUsername;
+                }
+            }
+            break;
+        } catch (_) {}
+    }
+}
+
+async function updateAdminCredentials({ silent = false, throwOnError = false } = {}) {
+    const username = el("adminNewUsername")?.value.trim() || "";
+    const currentPassword = el("adminCurrentPassword")?.value || "";
+    const newPassword = el("adminNewPassword")?.value || "";
+    const confirmPassword = el("adminConfirmPassword")?.value || "";
+
+    const fail = (msg, markPasswordInvalid = false) => {
+        if (markPasswordInvalid) setCurrentPasswordStatus("invalid", msg);
+        if (!silent) showToast(msg, "danger");
+        if (throwOnError) throw new Error(msg);
+        return { ok: false, message: msg };
+    };
+
+    if (!API_URL) return fail("إعداد رابط الـ API غير متوفر");
+    if (!username) return fail("أدخل اسم المستخدم الجديد");
+    if (!currentPassword) return fail("أدخل كلمة المرور الحالية للتأكيد", true);
+    if (newPassword && newPassword.length < 6) return fail("كلمة المرور الجديدة يجب أن تكون 6 أحرف على الأقل");
+    if (newPassword && newPassword !== confirmPassword) return fail("تأكيد كلمة المرور الجديدة غير متطابق");
+
+    const token = localStorage.getItem("adminToken") || "";
+    if (!token) return fail("يجب تسجيل الدخول كأدمن أولاً (401).");
+
+    const payload = {
+        username,
+        currentPassword,
+        ...(newPassword ? { newPassword } : {})
+    };
+
+    const endpoints = [
+        { url: `${API_URL}/admin/credentials`, method: "PUT" },
+        { url: `${API_URL}/auth/credentials`, method: "PUT" }
+    ];
+
+    try {
+        let lastError = "تعذر تحديث بيانات الأدمن";
+        let markPasswordInvalid = false;
+        let updated = false;
+        let successMessage = "تم تحديث اسم المستخدم وكلمة المرور في قاعدة البيانات بنجاح";
+
+        for (const ep of endpoints) {
+            const res = await fetch(ep.url, {
+                method: ep.method,
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json().catch(() => ({}));
+
+            if (res.ok && data.success !== false) {
+                if (data.token) localStorage.setItem("adminToken", data.token);
+                currentAdminUsername = username;
+                setCurrentPasswordStatus("valid", "تم التحقق من كلمة المرور الحالية وتحديث البيانات بنجاح.");
+                el("adminCurrentPassword").value = "";
+                el("adminNewPassword").value = "";
+                el("adminConfirmPassword").value = "";
+                successMessage = data.message || successMessage;
+                if (!silent) showToast(successMessage, "success");
+                updated = true;
+                break;
+            }
+
+            if (res.status !== 404) {
+                const serverMsg = String(data.message || "").trim();
+                if (res.status === 401) {
+                    const isTokenError = /token|jwt|session|unauthor|توكن|جلسة/i.test(serverMsg);
+                    if (isTokenError) {
+                        lastError = serverMsg || "انتهت صلاحية الجلسة (401). يرجى تسجيل الخروج وإعادة الدخول.";
+                        markPasswordInvalid = false;
+                    } else {
+                        lastError = serverMsg || "كلمة المرور الحالية غير صحيحة (401).";
+                        markPasswordInvalid = true;
+                    }
+                } else if (res.status === 400 || res.status === 403) {
+                    lastError = serverMsg || `HTTP ${res.status}`;
+                    markPasswordInvalid = true;
+                } else {
+                    lastError = serverMsg || `HTTP ${res.status}`;
+                }
+                break;
+            }
+        }
+
+        if (!updated) return fail(lastError, markPasswordInvalid);
+        return { ok: true, message: successMessage };
+    } catch (err) {
+        console.error(err);
+        const msg = err?.message || "حدث خطأ أثناء الاتصال بالسيرفر";
+        if (!silent) showToast(msg, "danger");
+        if (throwOnError) throw err;
+        return { ok: false, message: msg };
+    }
+}
+
+function toggleSidebar() { el("adminSidebar")?.classList.toggle("open"); }
+function showSection(name, btn) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    el(`section-${name}`)?.classList.add("active");
+    document.querySelectorAll(".side-link").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    el("adminSidebar")?.classList.remove("open");
+}
+function previewFile(input, imgId) {
+    const file = input.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) { showToast("يرجى اختيار ملف صورة صالح", "danger"); input.value = ""; return; }
+    if (file.size > 20 * 1024 * 1024) { showToast("حجم الصورة الأصلية يجب ألا يتجاوز 20 ميغابايت", "danger"); input.value = ""; return; }
+    const reader = new FileReader();
+    reader.onload = e => { if (el(imgId)) el(imgId).src = e.target.result; };
+    reader.readAsDataURL(file);
+}
+function logout() {
+    localStorage.removeItem("adminToken");
+    window.location.href = "admin-login.html";
+}
+
+function renderSidebarItems() {
+    const c = el("sidebarItems");
+    if (!c) return;
+    if (!sidebarItems.length) {
+        c.innerHTML = `<div class="empty-state">لا توجد عناصر في القائمة الجانبية.</div>`;
+        return;
+    }
+    c.innerHTML = sidebarItems.map((item, i) => `
+        <div class="sidebar-item">
+            <div class="drag-icon"><i class="bi bi-grip-vertical"></i></div>
+            <input class="form-control" value="${item.title || ""}" placeholder="العنوان" oninput="sidebarItems[${i}].title=this.value">
+            <input class="form-control" value="${item.url || ""}" placeholder="الرابط" oninput="sidebarItems[${i}].url=this.value">
+            <input class="form-control" value="${item.icon || "bi-link"}" placeholder="الأيقونة" oninput="sidebarItems[${i}].icon=this.value">
+            <button type="button" class="btn-danger-custom" onclick="sidebarItems.splice(${i},1);renderSidebarItems()"><i class="bi bi-trash"></i></button>
+        </div>
+    `).join("");
+}
+function addSidebarItem() {
+    sidebarItems.push({ title: "عنصر جديد", url: "#", icon: "bi-link-45deg", visible: true });
+    renderSidebarItems();
+}
+
+function renderOffers() {
+    const c = el("offersContainer");
+    if (!c) return;
+    if (!offersList.length) {
+        c.innerHTML = `<div class="empty-state" style="grid-column:1/-1">لا توجد عروض حالياً.</div>`;
+        return;
+    }
+    c.innerHTML = offersList.map((o, i) => `
+        <article class="offer-home-card">
+            <div class="offer-home-media">
+                <img src="${o.image || "images2/html.gnn.png"}" alt="${o.name || ""}" loading="lazy" decoding="async">
+                <span class="offer-discount-badge">${o.active !== false ? "مفعل" : "مخفي"}</span>
+            </div>
+            <div class="offer-home-body">
+                <h3 class="offer-home-title">${o.name || ""}</h3>
+                <p class="offer-home-desc">${o.description || ""}</p>
+                <div class="offer-price-row">
+                    <span class="offer-price-new">${o.offerPrice || 0} دج</span>
+                    ${o.oldPrice ? `<span class="offer-price-old">${o.oldPrice} دج</span>` : ""}
+                </div>
+            </div>
+            <div class="offer-home-actions">
+                <button style="background:#edf8ff;color:#2785b5" onclick="openOfferModal(${i})">تعديل</button>
+                <button style="background:#fff0f0;color:#dc3545" onclick="offersList.splice(${i},1);renderOffers()">حذف</button>
+            </div>
+        </article>
+    `).join("");
+}
+function openOfferModal(index = -1) {
+    el("offerIndex").value = index;
+    if (index >= 0 && offersList[index]) {
+        const o = offersList[index];
+        el("offerModalTitle").textContent = "تعديل العرض";
+        el("offerName").value = o.name || "";
+        el("offerDesc").value = o.description || "";
+        el("offerOldPrice").value = o.oldPrice || "";
+        el("offerNewPrice").value = o.offerPrice || "";
+        el("offerImage").value = o.image || "";
+        el("offerActive").checked = o.active !== false;
+    } else {
+        el("offerModalTitle").textContent = "إضافة عرض جديد";
+        el("offerName").value = "";
+        el("offerDesc").value = "";
+        el("offerOldPrice").value = "";
+        el("offerNewPrice").value = "";
+        el("offerImage").value = "";
+        el("offerActive").checked = true;
+    }
+    offerModalInstance = bootstrap.Modal.getOrCreateInstance(el("offerModal"));
+    offerModalInstance.show();
+}
+function saveOfferModal() {
+    const idx = Number(el("offerIndex").value);
+    const data = {
+        name: el("offerName").value.trim(),
+        description: el("offerDesc").value.trim(),
+        oldPrice: el("offerOldPrice").value,
+        offerPrice: el("offerNewPrice").value,
+        image: el("offerImage").value.trim(),
+        active: el("offerActive").checked
+    };
+    if (!data.name) return showToast("أدخل اسم العرض", "danger");
+    if (idx >= 0) offersList[idx] = data;
+    else offersList.push(data);
+    renderOffers();
+    offerModalInstance?.hide();
+}
+
+function renderFeatures() {
+    const c = el("featuresContainer");
+    if (!c) return;
+    if (!featuresList.length) {
+        c.innerHTML = `<div class="empty-state">لا توجد مميزات مضافة.</div>`;
+        return;
+    }
+    c.innerHTML = featuresList.map((f, i) => `
+        <div class="feature-item">
+            <div class="row g-2 align-items-center">
+                <div class="col-md-3"><input class="form-control" value="${f.icon || "bi-stars"}" placeholder="الأيقونة" oninput="featuresList[${i}].icon=this.value"></div>
+                <div class="col-md-4"><input class="form-control" value="${f.title || ""}" placeholder="العنوان" oninput="featuresList[${i}].title=this.value"></div>
+                <div class="col-md-4"><input class="form-control" value="${f.text || ""}" placeholder="الوصف" oninput="featuresList[${i}].text=this.value"></div>
+                <div class="col-md-1"><button type="button" class="btn-danger-custom w-100" onclick="featuresList.splice(${i},1);renderFeatures()"><i class="bi bi-trash"></i></button></div>
+            </div>
+        </div>
+    `).join("");
+}
+function addFeature() {
+    featuresList.push({ icon: "bi-stars", title: "", text: "" });
+    renderFeatures();
+}
+
+function renderFaq() {
+    const c = el("faqContainer");
+    if (!c) return;
+    if (!faqList.length) {
+        c.innerHTML = `<div class="empty-state">لا توجد أسئلة شائعة بعد.</div>`;
+        return;
+    }
+    c.innerHTML = faqList.map((f, i) => `
+        <div class="faq-item">
+            <div class="faq-top">
+                <input class="form-control" value="${f.question || ""}" placeholder="السؤال" oninput="faqList[${i}].question=this.value">
+                <button type="button" class="btn-danger-custom" onclick="faqList.splice(${i},1);renderFaq()"><i class="bi bi-trash"></i></button>
+            </div>
+            <textarea class="form-control" rows="2" placeholder="الإجابة" oninput="faqList[${i}].answer=this.value">${f.answer || ""}</textarea>
+        </div>
+    `).join("");
+}
+function addFaq() {
+    faqList.push({ question: "", answer: "" });
+    renderFaq();
+}
+
+async function loadSettings() {
+    try {
+        const res = await fetch(`${API_URL}/settings`);
+        const data = await res.json();
+        const s = data?.settings || data?.data || data || {};
+        currentSettings = s;
+
+        el("storeName").value = s.navbar?.brandName || s.header?.brand || "";
+        el("storeSubtitle").value = s.navbar?.subtitle || s.header?.subtitle || "";
+        el("storeDescription").value = s.header?.description || "";
+        el("storeExtraText").value = s.header?.deliveryText || s.header?.extraText || "";
+        el("movingText").value = s.movingText || "";
+        if (s.navbar?.logo) { el("logoPreview").src = s.navbar.logo; el("adminLogo").src = s.navbar.logo; }
+
+        el("heroTitle").value = s.hero?.title || "";
+        el("heroText").value = s.hero?.text || "";
+        if (s.hero?.image) el("heroPreview").src = s.hero.image;
+        el("productsSectionTitle").value = s.productsSectionTitle || "";
+        el("categoriesSectionTitle").value = s.categoriesSectionTitle || "";
+        el("promoTitle").value = s.promo?.title || "";
+        el("promoButtonText").value = s.promo?.buttonText || "";
+        el("promoText").value = s.promo?.text || "";
+
+        el("featuresSectionTitle").value = s.featuresSection?.title || "";
+        el("featuresSectionSubtitle").value = s.featuresSection?.subtitle || "";
+        featuresList = Array.isArray(s.featuresSection?.items) ? s.featuresSection.items : (Array.isArray(s.features) ? s.features : []);
+
+        el("shippingText").value = s.shipping?.text || s.header?.deliveryText || "";
+        el("paymentText").value = s.shipping?.paymentText || "";
+        el("shippingDetails").value = s.shipping?.details || "";
+
+        el("emailUser").value = s.emailSettings?.emailUser || "";
+        el("orderReceiverEmail").value = s.emailSettings?.orderReceiverEmail || "";
+        el("emailPass").value = "";
+
+        el("contactPhone").value = s.contact?.phone || "";
+        el("contactEmail").value = s.contact?.email || "";
+        el("contactWhatsapp").value = s.contact?.whatsapp || "";
+        el("contactAddress").value = s.contact?.address || "";
+        el("contactFacebook").value = s.contact?.facebook || "";
+        el("contactInstagram").value = s.contact?.instagram || "";
+
+        el("aboutTitle").value = s.about?.title || "";
+        el("aboutText").value = s.about?.text || "";
+        if (s.about?.image) el("aboutPreview").src = s.about.image;
+
+        faqList = Array.isArray(s.faq) ? s.faq : [];
+        el("privacyTitle").value = s.privacy?.title || "";
+        el("privacyText").value = s.privacy?.text || "";
+
+        sidebarItems = Array.isArray(s.sidebar) ? s.sidebar : [];
+        offersList = Array.isArray(s.offers) ? s.offers : [];
+
+        fillThemeForm(s.theme);
+        renderSidebarItems();
+        renderOffers();
+        renderFeatures();
+        renderFaq();
+    } catch (err) {
+        console.error(err);
+        fillThemeForm(DEFAULT_THEME);
+        renderSidebarItems();
+        renderOffers();
+        renderFeatures();
+        renderFaq();
+    }
+}
+
+async function compressAndUploadSettingsImage(inputId) {
+    const input = el(inputId);
+    const file = input?.files?.[0];
+    if (!file) return null;
+
+    const compressed = await window.ChikaImageCompressor.compressImage(file, {
+        maxWidth: inputId === "logoFile" ? 700 : 1600,
+        maxHeight: inputId === "logoFile" ? 700 : 1600,
+        targetBytes: inputId === "logoFile" ? 160 * 1024 : 450 * 1024
+    });
+    const formData = new FormData();
+    formData.append("image", compressed);
+    const token = localStorage.getItem("adminToken") || "";
+    const response = await fetch(`${API_URL}/settings/upload-image`, {
+        method: "POST",
+        headers: token ? { "Authorization": `Bearer ${token}` } : {},
+        body: formData
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.url) throw new Error(result.message || "تعذر رفع الصورة المضغوطة.");
+    showToast(`تم ضغط الصورة من ${window.ChikaImageCompressor.formatBytes(file.size)} إلى ${window.ChikaImageCompressor.formatBytes(compressed.size)} ورفعها بنجاح`, "success");
+    return result.url;
+}
+
+async function saveSettings() {
+    if (isSavingSettings) return;
+
+    const adminUsername = el("adminNewUsername")?.value.trim() || "";
+    const adminCurrentPass = el("adminCurrentPassword")?.value || "";
+    const adminNewPass = el("adminNewPassword")?.value || "";
+    const adminConfirmPass = el("adminConfirmPassword")?.value || "";
+    const usernameChanged = Boolean(currentAdminUsername && adminUsername && adminUsername !== currentAdminUsername);
+    const wantsAdminUpdate = Boolean(adminCurrentPass || adminNewPass || adminConfirmPass || usernameChanged);
+
+    if (wantsAdminUpdate) {
+        if (!adminUsername) return showToast("أدخل اسم المستخدم الجديد لحفظ بيانات الأدمن", "danger");
+        if (!adminCurrentPass) {
+            setCurrentPasswordStatus("invalid", "أدخل كلمة المرور الحالية لتأكيد تحديث بيانات الأدمن.");
+            return showToast("أدخل كلمة المرور الحالية لتأكيد تحديث بيانات الأدمن", "danger");
+        }
+        if (adminNewPass && adminNewPass.length < 6) return showToast("كلمة المرور الجديدة يجب أن تكون 6 أحرف على الأقل", "danger");
+        if (adminNewPass && adminNewPass !== adminConfirmPass) return showToast("تأكيد كلمة المرور الجديدة غير متطابق", "danger");
+    }
+
+    const emailUser = el("emailUser").value.trim();
+    const orderReceiverEmail = el("orderReceiverEmail").value.trim();
+    const emailPass = el("emailPass").value.trim();
+
+    if (emailUser && !isEmail(emailUser)) {
+        return showToast("صيغة بريد الإرسال (EMAIL_USER) غير صحيحة", "danger");
+    }
+    if (orderReceiverEmail && !isEmail(orderReceiverEmail)) {
+        return showToast("صيغة بريد الاستقبال (ORDER_RECEIVER_EMAIL) غير صحيحة", "danger");
+    }
+
+    const saveBtn = el("saveSettingsBtn");
+    const originalBtnHtml = saveBtn ? saveBtn.innerHTML : "";
+    isSavingSettings = true;
+    if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> جاري الحفظ...';
+    }
+    showToast("جاري الحفظ...", "info");
+
+    try {
+        const emailSettingsPayload = {
+            emailUser,
+            orderReceiverEmail,
+            ...(emailPass ? { emailPass } : {})
+        };
+
+        let uploadedLogo = null, uploadedHero = null, uploadedAbout = null;
+        if (el("logoFile")?.files?.length) uploadedLogo = await compressAndUploadSettingsImage("logoFile");
+        if (el("heroFile")?.files?.length) uploadedHero = await compressAndUploadSettingsImage("heroFile");
+        if (el("aboutFile")?.files?.length) uploadedAbout = await compressAndUploadSettingsImage("aboutFile");
+
+        const payload = {
+            ...currentSettings,
+            movingText: el("movingText").value.trim(),
+            productsSectionTitle: el("productsSectionTitle").value.trim(),
+            categoriesSectionTitle: el("categoriesSectionTitle").value.trim(),
+            theme: collectThemeFromForm(),
+            emailSettings: emailSettingsPayload,
+            navbar: {
+                ...(currentSettings.navbar || {}),
+                brandName: el("storeName").value.trim(),
+                subtitle: el("storeSubtitle").value.trim(),
+                logo: uploadedLogo || currentSettings.navbar?.logo || el("logoPreview").src
+            },
+            header: {
+                ...(currentSettings.header || {}),
+                brand: el("storeName").value.trim(),
+                subtitle: el("storeSubtitle").value.trim(),
+                description: el("storeDescription").value.trim(),
+                deliveryText: el("storeExtraText").value.trim()
+            },
+            hero: {
+                ...(currentSettings.hero || {}),
+                title: el("heroTitle").value.trim(),
+                text: el("heroText").value.trim(),
+                image: uploadedHero || currentSettings.hero?.image || el("heroPreview").src
+            },
+            promo: {
+                ...(currentSettings.promo || {}),
+                title: el("promoTitle").value.trim(),
+                buttonText: el("promoButtonText").value.trim(),
+                text: el("promoText").value.trim()
+            },
+            featuresSection: {
+                title: el("featuresSectionTitle").value.trim(),
+                subtitle: el("featuresSectionSubtitle").value.trim(),
+                items: featuresList
+            },
+            shipping: {
+                text: el("shippingText").value.trim(),
+                paymentText: el("paymentText").value.trim(),
+                details: el("shippingDetails").value.trim()
+            },
+            contact: {
+                phone: el("contactPhone").value.trim(),
+                email: el("contactEmail").value.trim(),
+                whatsapp: el("contactWhatsapp").value.trim(),
+                address: el("contactAddress").value.trim(),
+                facebook: el("contactFacebook").value.trim(),
+                instagram: el("contactInstagram").value.trim()
+            },
+            about: {
+                title: el("aboutTitle").value.trim(),
+                text: el("aboutText").value.trim(),
+                image: uploadedAbout || currentSettings.about?.image || el("aboutPreview").src
+            },
+            sidebar: sidebarItems,
+            offers: offersList,
+            faq: faqList,
+            privacy: {
+                title: el("privacyTitle").value.trim(),
+                text: el("privacyText").value.trim()
+            }
+        };
+
+        const token = localStorage.getItem("adminToken") || "";
+        const res = await fetch(`${API_URL}/settings`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                ...(token ? { "Authorization": `Bearer ${token}` } : {})
+            },
+            body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+            if (res.status === 401) {
+                throw new Error("انتهت صلاحية الجلسة (401). يرجى إعادة تسجيل الدخول.");
+            }
+            throw new Error(`فشل حفظ الإعدادات العامة (HTTP ${res.status})`);
+        }
+
+        currentSettings = {
+            ...payload,
+            emailSettings: { emailUser, orderReceiverEmail }
+        };
+        el("emailPass").value = "";
+        ["logoFile", "heroFile", "aboutFile"].forEach(id => { if (el(id)) el(id).value = ""; });
+
+        if (wantsAdminUpdate) {
+            const adminRes = await updateAdminCredentials({ silent: true });
+            if (!adminRes?.ok) {
+                showToast(
+                    `تم حفظ الإعدادات العامة، لكن فشل تحديث بيانات الأدمن: ${adminRes?.message || "تحقق من كلمة المرور الحالية أو أعد تسجيل الدخول."}`,
+                    "danger"
+                );
+                return;
+            }
+            showToast("تم حفظ الإعدادات العامة وتحديث بيانات حساب الأدمن بنجاح", "success");
+        } else {
+            showToast("تم حفظ الإعدادات والألوان وإعدادات البريد بنجاح", "success");
+        }
+    } catch (err) {
+        console.error(err);
+        showToast(err?.message || "فشل حفظ الإعدادات، تحقق من السيرفر", "danger");
+    } finally {
+        isSavingSettings = false;
+        if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = originalBtnHtml;
+        }
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => { loadSettings(); loadAdminProfile(); });
+</script>
+    <script src="performance.js" defer></script>
+</body>
+</html>

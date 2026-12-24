@@ -1,0 +1,109 @@
+/* Chika Kids — shared mobile and tablet refinements.
+   Loaded after each page's existing styles to preserve the current design. */
+:root { --ck-mobile-gutter: clamp(12px, 3.8vw, 22px); }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+body { max-width: 100%; overflow-x: clip; }
+img, video, canvas, svg { max-width: 100%; }
+img { height: auto; }
+button, input, select, textarea { max-width: 100%; }
+button, a, input, select, textarea { touch-action: manipulation; }
+input, select, textarea { font-size: 16px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgba(255,79,145,.35); outline-offset: 2px;
+}
+main, section, article, aside, header, footer, .main, .content, .main-content { min-width: 0; }
+.table-responsive, .table-wrap, .table-container { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.modal-dialog { width: auto; max-width: min(96vw, 900px); margin-inline: auto; }
+.modal-content { max-width: 100%; }
+
+@media (max-width: 850px) {
+  .layout { grid-template-columns: minmax(0, 1fr) !important; }
+  .layout > .main, .layout > main, .main { min-width: 0; }
+  .sidebar-items .sidebar-item { grid-template-columns: 40px minmax(0, 1fr) !important; }
+  .sidebar-item > * { min-width: 0; }
+}
+
+@media (max-width: 768px) {
+  body { font-size: 15px; }
+  .container, .container-fluid, .main-container, .wrap, .page-container {
+    max-width: 100%;
+  }
+  .main, .main-container, .page-container { padding-inline: var(--ck-mobile-gutter) !important; }
+  .admin-header { flex-wrap: wrap; gap: 10px; padding: 10px var(--ck-mobile-gutter) !important; }
+  .admin-header .brand-area { min-width: 0; flex: 1 1 auto; }
+  .admin-header .header-actions { display: flex; flex: 1 0 100%; width: 100%; gap: 8px; }
+  .admin-header .header-actions > a,
+  .admin-header .header-actions > button,
+  .admin-header .header-actions > .header-btn { flex: 1 1 0; justify-content: center; text-align: center; }
+  .brand-title, .brand-text h1 { font-size: clamp(14px, 4vw, 18px); }
+  .brand-logo { flex: 0 0 auto; }
+  .page-title { padding: 16px !important; }
+  .page-title h1, .page-title h2 { font-size: clamp(20px, 5.5vw, 27px); }
+  .section-card, .panel, .card-body { padding: 14px !important; }
+  .section-head { align-items: flex-start; }
+  .section-head > * { min-width: 0; }
+  .form-control, .form-select, input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+    min-height: 44px;
+  }
+  textarea, textarea.form-control { min-height: 100px; }
+  .btn, button:not(.btn-close), .button, .btn-main, .btn-pink, .btn-light-custom {
+    min-height: 42px;
+  }
+  .modal-dialog { max-width: calc(100vw - 16px); margin: 8px auto; }
+  .modal-body { max-height: calc(100dvh - 150px); overflow-y: auto; }
+  .modal-footer { flex-wrap: wrap; gap: 8px; }
+  .modal-footer > * { flex: 1 1 130px; }
+  .save-bar { left: 10px !important; right: 10px !important; bottom: max(10px, env(safe-area-inset-bottom)) !important; }
+  .save-bar button { white-space: nowrap; }
+  .product-fullscreen-modal { overflow-y: auto; }
+  .product-fullscreen-grid { min-width: 0; }
+  .product-fullscreen-cta { grid-template-columns: 1fr !important; }
+  .footer-grid, .about-box, .contact-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .faq-top { grid-template-columns: minmax(0, 1fr) !important; }
+  .sidebar-item { grid-template-columns: 38px minmax(0, 1fr) !important; }
+  .sidebar-item input, .sidebar-item select { width: 100%; min-width: 0; }
+  .item { min-width: 0; }
+}
+
+@media (max-width: 540px) {
+  :root { --ck-mobile-gutter: 12px; }
+  .admin-header .header-actions { gap: 6px; }
+  .admin-header .header-actions > a,
+  .admin-header .header-actions > button { padding: 9px 7px !important; font-size: 12px !important; }
+  .main, .main-container, .page-container { padding-bottom: 90px !important; }
+  .section-card, .panel { border-radius: 14px !important; }
+  .section-head { gap: 9px; }
+  .section-head h2 { font-size: 16px; }
+  .offers-grid, .features-grid, .categories-grid, .products-grid, .category-admin-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .offer-home-body, .product-content { padding: 10px !important; }
+  .offer-home-title, .product-title { font-size: 14px !important; }
+  .offer-home-actions, .product-actions { grid-template-columns: 1fr !important; padding: 9px !important; }
+  .offer-home-actions button, .product-actions button { width: 100%; }
+  .category-card, .product-card, .offer-home-card { min-width: 0; }
+  .category-card img, .product-image, .product-image-container img { max-width: 100%; }
+  .cart-item, .item { overflow-wrap: anywhere; }
+  .save-bar { padding: 9px 11px !important; gap: 8px !important; }
+  .save-bar > * { min-width: 0; }
+}
+
+@media (max-width: 380px) {
+  /* Keep product and category cards in two columns even on compact phones. */
+  .offers-grid, .categories-grid, .products-grid, .category-admin-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .features-grid, .trust-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .admin-header .header-actions { flex-wrap: wrap; }
+  .admin-header .header-actions > a,
+  .admin-header .header-actions > button { flex: 1 1 calc(50% - 6px); }
+  .section-card, .panel { padding: 11px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

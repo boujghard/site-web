@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="config.js"></script>
+    <title>سلة المشتريات | Chika Kids</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script src="theme.js"></script>
+
+    <style>
+        :root {
+            --theme-primary: #ff4f91;
+            --theme-secondary: #282522;
+            --theme-accent: #e52d70;
+            --theme-bg: #fffaf7;
+            --theme-text: #302b28;
+            --theme-header-bg: #282522;
+            --dark: var(--theme-header-bg);
+            --pink: var(--theme-primary);
+            --pink-dark: var(--theme-accent);
+            --cream: var(--theme-bg);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            font-family: Tajawal, Arial, sans-serif;
+            color: var(--theme-text);
+        }
+
+        header {
+            background: var(--dark);
+            color: #fff;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            min-height: 76px;
+        }
+
+        .cart-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .cart-brand-logo {
+            width: 52px;
+            height: 52px;
+            flex: 0 0 52px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: #fff;
+            padding: 3px;
+        }
+
+        .cart-brand-info { min-width: 0; }
+        .cart-brand-name {
+            display: block;
+            font-size: 19px;
+            font-weight: 800;
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+        }
+        .cart-brand-subtitle {
+            display: block;
+            margin-top: 3px;
+            font-size: 12px;
+            opacity: .78;
+        }
+
+        header a {
+            color: #fff;
+            text-decoration: none;
+            white-space: nowrap;
+            background: rgba(255,255,255,.10);
+            padding: 10px 13px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        @media(max-width: 450px) {
+            header { padding: 10px 12px; min-height: 66px; }
+            .cart-brand { gap: 8px; }
+            .cart-brand-logo { width: 42px; height: 42px; flex-basis: 42px; }
+            .cart-brand-name { font-size: 15px; }
+            .cart-brand-subtitle { font-size: 10px; }
+            header a { padding: 9px 10px; font-size: 12px; }
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 16px;
+        }
+
+        h1 {
+            font-size: 27px;
+            margin-bottom: 22px;
+        }
+
+        .panel {
+            background: #fff;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 12px 35px color-mix(in srgb, var(--theme-secondary) 10%, transparent);
+        }
+
+        .item {
+            display: grid;
+            grid-template-columns: 90px minmax(100px, 1fr) auto auto auto auto;
+            gap: 12px;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding: 16px 0;
+        }
+
+        .item img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #f7f2ef;
+        }
+
+        .product-name { font-weight: 800; margin-bottom: 7px; }
+        .muted { color: #777; font-size: 14px; }
+        .qty { display: flex; align-items: center; gap: 8px; }
+
+        .qty button, .remove, .order-btn {
+            border: 0;
+            border-radius: 9px;
+            padding: 9px 12px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .qty button { background: #f3eee9; font-size: 17px; }
+        .qty button:hover { background: #e8dfe0; }
+        .remove { background: #ffe8ed; color: #b42348; }
+        .remove:hover { background: #ffd3dc; }
+        .order-btn { background: var(--pink); color: #fff; white-space: nowrap; }
+        .order-btn:hover { background: var(--pink-dark); transform: translateY(-2px); }
+
+        .total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 21px;
+            font-weight: 800;
+            margin-top: 22px;
+            padding-top: 12px;
+        }
+
+        .primary {
+            display: inline-block;
+            background: var(--pink);
+            color: #fff;
+            text-decoration: none;
+            border: 0;
+            border-radius: 11px;
+            padding: 12px 18px;
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .primary:hover { background: var(--pink-dark); }
+        .empty { text-align: center; padding: 45px 10px; }
+        .empty i { font-size: 45px; color: var(--pink); }
+        .footer-actions { margin-top: 20px; }
+
+        @media(max-width: 850px) {
+            .item { grid-template-columns: 75px 1fr auto auto; gap: 10px; }
+            .item img { width: 75px; height: 75px; }
+            .item .qty { grid-column: 2; }
+            .item .subtotal { grid-column: 3; }
+            .item .order-btn { grid-column: 2 / 4; width: 100%; }
+            .item .remove { grid-column: 4; grid-row: 1 / 3; }
+        }
+
+        @media(max-width: 450px) {
+            .wrap { margin: 22px auto; }
+            .panel { padding: 13px; }
+            .item { grid-template-columns: 65px 1fr auto; gap: 9px; }
+            .item img { width: 65px; height: 65px; }
+            .item .qty { grid-column: 2; }
+            .item .subtotal { grid-column: 3; font-size: 13px; }
+            .item .order-btn { grid-column: 2 / 4; }
+            .item .remove { grid-column: 3; grid-row: 1; padding: 7px; }
+            .total { font-size: 18px; }
+        }
+    </style>
+    <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+<header>
+    <div class="cart-brand">
+        <img
+            id="cartStoreLogo"
+            class="cart-brand-logo"
+            src="images2/html.gnn.png"
+            alt="شعار المتجر"
+            loading="eager"
+            decoding="async"
+        >
+        <div class="cart-brand-info">
+            <strong id="cartStoreName" class="cart-brand-name">Chika Kids</strong>
+            <span id="cartStoreSubtitle" class="cart-brand-subtitle">سلة مشترياتك</span>
+        </div>
+    </div>
+    <a href="index.html"><i class="bi bi-arrow-right"></i> متابعة التسوق</a>
+</header>
+
+<main class="wrap">
+    <h1><i class="bi bi-cart3"></i> سلة المشتريات</h1>
+    <div class="panel">
+        <div id="cartItems"></div>
+        <div id="cartFooter"></div>
+    </div>
+</main>
+
+<script>
+    const money = value => {
+        const n = Number(String(value ?? 0).replace(/[^0-9.]/g, ""));
+        return Number.isFinite(n) ? n : 0;
+    };
+
+    let cart = [];
+    try {
+        cart = JSON.parse(localStorage.getItem("cart") || "[]");
+        if (!Array.isArray(cart)) cart = [];
+    } catch {
+        cart = [];
+    }
+
+    function save() {
+        localStorage.setItem("cart", JSON.stringify(cart));
+        render();
+    }
+
+    function render() {
+        const box = document.getElementById("cartItems");
+        const footer = document.getElementById("cartFooter");
+        box.innerHTML = "";
+
+        if (!cart.length) {
+            box.innerHTML = `
+                <div class="empty">
+                    <i class="bi bi-cart-x"></i>
+                    <h2>سلتك فارغة</h2>
+                    <p class="muted">أضف بعض المنتجات لتظهر هنا.</p>
+                    <a class="primary" href="index.html">تصفح المنتجات</a>
+                </div>
+            `;
+            footer.innerHTML = "";
+            return;
+        }
+
+        let total = 0;
+
+        cart.forEach((item, index) => {
+            const qty = Math.max(1, Number(item.quantity) || 1);
+            const price = money(item.price);
+            const subtotalValue = price * qty;
+            total += subtotalValue;
+
+            const row = document.createElement("div");
+            row.className = "item";
+
+            const img = document.createElement("img");
+            img.src = item.image || "";
+            img.alt = item.name || "منتج";
+            img.onerror = function () { this.style.display = "none"; };
+
+            const info = document.createElement("div");
+            const name = document.createElement("div");
+            name.className = "product-name";
+            name.textContent = item.name || "منتج";
+
+            const priceEl = document.createElement("div");
+            priceEl.className = "muted";
+            priceEl.textContent = price.toLocaleString("fr-FR") + " دج";
+            info.append(name, priceEl);
+
+            const qtyBox = document.createElement("div");
+            qtyBox.className = "qty";
+            const minus = document.createElement("button");
+            minus.textContent = "−";
+            minus.dataset.action = "minus";
+            const quantity = document.createElement("b");
+            quantity.textContent = qty;
+            const plus = document.createElement("button");
+            plus.textContent = "+";
+            plus.dataset.action = "plus";
+            qtyBox.append(minus, quantity, plus);
+
+            const subtotal = document.createElement("strong");
+            subtotal.className = "subtotal";
+            subtotal.textContent = subtotalValue.toLocaleString("fr-FR") + " دج";
+
+            const order = document.createElement("button");
+            order.className = "order-btn";
+            order.innerHTML = '<i class="bi bi-bag-check"></i> اطلب الآن';
+            order.addEventListener("click", () => {
+                const product = cart[index];
+                if (!product) return;
+                const params = new URLSearchParams({
+                    name: product.name || "منتج",
+                    price: price,
+                    quantity: qty,
+                    image: product.image || ""
+                });
+                window.location.href = "demande.html?" + params.toString();
+            });
+
+            const remove = document.createElement("button");
+            remove.className = "remove";
+            remove.innerHTML = '<i class="bi bi-trash"></i> حذف';
+            remove.dataset.action = "remove";
+
+            qtyBox.querySelectorAll("button").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const action = btn.dataset.action;
+                    if (action === "plus") cart[index].quantity = qty + 1;
+                    else if (action === "minus") cart[index].quantity = qty - 1;
+                    if (action === "minus" && cart[index].quantity < 1) cart.splice(index, 1);
+                    save();
+                });
+            });
+
+            remove.addEventListener("click", () => {
+                cart.splice(index, 1);
+                save();
+            });
+
+            row.append(img, info, qtyBox, subtotal, order, remove);
+            box.appendChild(row);
+        });
+
+        footer.innerHTML = `
+            <div class="total">
+                <span>المجموع الكلي</span>
+                <span>${total.toLocaleString("fr-FR")} دج</span>
+            </div>
+            <p class="muted">تُحفظ السلة على هذا الجهاز أثناء التسوق.</p>
+            <div class="footer-actions">
+                <a class="primary" href="index.html"><i class="bi bi-shop"></i> العودة إلى المتجر</a>
+            </div>
+        `;
+    }
+
+    render();
+</script>
+
+<script>
+/* تحميل اسم وشعار المتجر من نفس إعدادات لوحة الإدارة */
+(async function loadCartStoreBrand() {
+    const nameElement = document.getElementById("cartStoreName");
+    const subtitleElement = document.getElementById("cartStoreSubtitle");
+    const logoElement = document.getElementById("cartStoreLogo");
+
+    // config.js يعرّف CHIKA_API_BASE. نستخدم عنواناً احتياطياً على نفس الجهاز عند غيابه.
+    const host = window.location.hostname || "localhost";
+    const apiBase = String(
+        window.CHIKA_API_BASE ||
+        window.API_URL ||
+        window.API_BASE ||
+        `${window.location.protocol === "https:" ? "https:" : "http:"}//${host}:5000/api`
+    ).replace(/\/+$/, "");
+
+    try {
+        const response = await fetch(`${apiBase}/settings`, {
+            method: "GET",
+            headers: { "Accept": "application/json" },
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error(`تعذر جلب الإعدادات: HTTP ${response.status} من ${apiBase}/settings`);
+        }
+
+        const result = await response.json();
+        const settings = result?.settings || result?.data?.settings || result?.data || result || {};
+        const navbar = settings.navbar || {};
+        const header = settings.header || {};
+        const store = settings.store || {};
+
+        const storeName = String(
+            navbar.brandName || navbar.brand || header.brand || store.name || "Chika Kids"
+        ).trim();
+        const storeSubtitle = String(
+            navbar.subtitle || header.subtitle || store.subtitle || "سلة مشترياتك"
+        ).trim();
+        const logoUrl = String(
+            navbar.logo || header.logo || store.logo || store.logoUrl || ""
+        ).trim();
+
+        if (nameElement) nameElement.textContent = storeName || "Chika Kids";
+        if (subtitleElement) subtitleElement.textContent = storeSubtitle || "سلة مشترياتك";
+
+        if (logoElement && logoUrl) {
+            // لا نغيّر المسار أو نضيف إليه بادئة؛ Cloudinary يعيد رابطاً كاملاً عادةً.
+            logoElement.onerror = function () {
+                console.error("تعذر تحميل شعار المتجر من الإعدادات:", logoUrl);
+                this.onerror = null;
+                this.src = "images2/html.gnn.png";
+            };
+            logoElement.src = logoUrl;
+            logoElement.alt = `شعار ${storeName || "المتجر"}`;
+        }
+
+        document.title = `سلة المشتريات | ${storeName || "Chika Kids"}`;
+    } catch (error) {
+        console.error("تعذر تحميل شعار واسم المتجر في صفحة السلة:", error);
+        // تبقى القيم الافتراضية والشعار المحلي ظاهرين إذا تعذر الاتصال بالخادم.
+    }
+})();
+</script>
+
+<script>
+(function () {
+    const apiBase = (typeof API_URL !== "undefined" && API_URL) || (typeof API_BASE !== "undefined" && API_BASE) || window.CHIKA_API_BASE;
+    if (window.ChikaTheme && typeof window.ChikaTheme.loadAndApplyFromApi === "function") {
+        window.ChikaTheme.loadAndApplyFromApi(apiBase);
+    }
+})();
+</script>
+
+    <script src="performance.js" defer></script>
+</body>
+</html>

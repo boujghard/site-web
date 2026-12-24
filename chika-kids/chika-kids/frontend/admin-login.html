@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="config.js"></script>
+    <title>تسجيل دخول الإدارة | Chika Kids</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="theme.js"></script>
+
+    <style>
+        :root {
+            --theme-primary: #ff4f91;
+            --theme-secondary: #282522;
+            --theme-accent: #e52d70;
+            --theme-bg: #fffaf7;
+            --theme-text: #302b28;
+            --theme-header-bg: #282522;
+            --theme-soft: rgba(255, 79, 145, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Tajawal", sans-serif;
+            color: var(--theme-text);
+            background:
+                radial-gradient(circle at top right, var(--theme-soft) 0%, transparent 35%),
+                radial-gradient(circle at bottom left, #e7f4ff 0%, transparent 35%),
+                var(--theme-bg);
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 25px;
+            padding: 38px 32px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            width: 75px;
+            height: 75px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 22px;
+            background: linear-gradient(135deg, var(--theme-primary), var(--theme-accent));
+            color: white;
+            font-size: 32px;
+            box-shadow: 0 10px 25px var(--theme-soft);
+        }
+
+        .logo-container h1 {
+            margin-top: 18px;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--theme-text);
+        }
+
+        .logo-container p {
+            margin-top: 7px;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--theme-text);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: 19px;
+            pointer-events: none;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 52px;
+            border: 1px solid #e4e4e4;
+            border-radius: 14px;
+            padding: 0 48px 0 16px;
+            font-family: "Tajawal", sans-serif;
+            font-size: 15px;
+            outline: none;
+            background: #fafafa;
+            transition: 0.25s;
+        }
+
+        .form-control:focus {
+            border-color: var(--theme-primary);
+            background: white;
+            box-shadow: 0 0 0 4px var(--theme-soft);
+        }
+
+        .password-toggle {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #999;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .login-button {
+            width: 100%;
+            height: 54px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--theme-primary), var(--theme-accent));
+            color: white;
+            font-family: "Tajawal", sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 10px 25px var(--theme-soft);
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px var(--theme-soft);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        .login-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 19px;
+            height: 19px;
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            display: none;
+            background: #fff1f2;
+            border: 1px solid #ffd5da;
+            color: #d9304f;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .error-message i {
+            margin-left: 5px;
+        }
+
+        .success-message {
+            display: none;
+            background: #ecfdf3;
+            border: 1px solid #c8f1d8;
+            color: #16834b;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .login-footer strong {
+            color: var(--theme-primary);
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 15px; }
+            .login-card { padding: 30px 22px; border-radius: 22px; }
+            .logo { width: 68px; height: 68px; font-size: 28px; }
+            .logo-container h1 { font-size: 23px; }
+        }
+    </style>
+    <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="bi bi-shield-lock-fill"></i>
+                </div>
+                <h1>لوحة الإدارة</h1>
+                <p>تسجيل الدخول إلى Chika Kids</p>
+            </div>
+
+            <div id="errorMessage" class="error-message">
+                <i class="bi bi-exclamation-circle-fill"></i>
+                <span id="errorText">خطأ في تسجيل الدخول</span>
+            </div>
+
+            <div id="successMessage" class="success-message">
+                <i class="bi bi-check-circle-fill"></i>
+                تم تسجيل الدخول بنجاح
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="username">اسم المستخدم</label>
+                    <div class="input-wrapper">
+                        <i class="bi bi-person-fill"></i>
+                        <input type="text" id="username" class="form-control" placeholder="أدخل اسم المستخدم" autocomplete="username" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">كلمة المرور</label>
+                    <div class="input-wrapper">
+                        <i class="bi bi-lock-fill"></i>
+                        <input type="password" id="password" class="form-control" placeholder="أدخل كلمة المرور" autocomplete="current-password" required>
+                        <button type="button" id="togglePassword" class="password-toggle" aria-label="إظهار كلمة المرور">
+                            <i id="passwordIcon" class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" id="loginButton" class="login-button">
+                    <span id="buttonText">تسجيل الدخول</span>
+                    <span id="loadingSpinner" class="loading-spinner"></span>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                Chika Kids <strong>Admin Panel</strong>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = window.CHIKA_API_BASE;
+
+        const loginForm = document.getElementById("loginForm");
+        const usernameInput = document.getElementById("username");
+        const passwordInput = document.getElementById("password");
+        const loginButton = document.getElementById("loginButton");
+        const buttonText = document.getElementById("buttonText");
+        const loadingSpinner = document.getElementById("loadingSpinner");
+        const errorMessage = document.getElementById("errorMessage");
+        const errorText = document.getElementById("errorText");
+        const successMessage = document.getElementById("successMessage");
+        const togglePassword = document.getElementById("togglePassword");
+        const passwordIcon = document.getElementById("passwordIcon");
+
+        const existingToken = localStorage.getItem("adminToken");
+        if (existingToken) {
+            window.location.href = "admin-dashboard.html";
+        }
+
+        function showError(message) {
+            successMessage.style.display = "none";
+            errorText.textContent = message;
+            errorMessage.style.display = "block";
+        }
+
+        function showSuccess() {
+            errorMessage.style.display = "none";
+            successMessage.style.display = "block";
+        }
+
+        function hideMessages() {
+            errorMessage.style.display = "none";
+            successMessage.style.display = "none";
+        }
+
+        togglePassword.addEventListener("click", () => {
+            const isPassword = passwordInput.type === "password";
+            passwordInput.type = isPassword ? "text" : "password";
+            passwordIcon.className = isPassword ? "bi bi-eye-slash" : "bi bi-eye";
+        });
+
+        loginForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            hideMessages();
+
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value;
+
+            if (!username) {
+                showError("يرجى إدخال اسم المستخدم");
+                usernameInput.focus();
+                return;
+            }
+
+            if (!password) {
+                showError("يرجى إدخال كلمة المرور");
+                passwordInput.focus();
+                return;
+            }
+
+            loginButton.disabled = true;
+            buttonText.textContent = "جاري تسجيل الدخول...";
+            loadingSpinner.style.display = "inline-block";
+
+            try {
+                const response = await fetch(`${API_URL}/admin/login`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "اسم المستخدم أو كلمة المرور غير صحيحة");
+                }
+
+                if (!data.token) {
+                    throw new Error("لم يتم استلام رمز الدخول من الخادم");
+                }
+
+                localStorage.setItem("adminToken", data.token);
+                showSuccess();
+                buttonText.textContent = "تم تسجيل الدخول";
+
+                setTimeout(() => {
+                    window.location.href = "admin-dashboard.html";
+                }, 700);
+            } catch (error) {
+                console.error("Login error:", error);
+                if (error.name === "TypeError") {
+                    showError("تعذر الاتصال بالخادم. تأكد أن Backend يعمل على المنفذ 5000.");
+                } else {
+                    showError(error.message || "حدث خطأ أثناء تسجيل الدخول");
+                }
+                loginButton.disabled = false;
+                buttonText.textContent = "تسجيل الدخول";
+                loadingSpinner.style.display = "none";
+            }
+        });
+    </script>
+
+<script>
+(function () {
+    const apiBase = (typeof API_URL !== "undefined" && API_URL) || (typeof API_BASE !== "undefined" && API_BASE) || window.CHIKA_API_BASE;
+    if (window.ChikaTheme && typeof window.ChikaTheme.loadAndApplyFromApi === "function") {
+        window.ChikaTheme.loadAndApplyFromApi(apiBase);
+    }
+})();
+</script>
+
+    <script src="performance.js" defer></script>
+</body>
+</html>
