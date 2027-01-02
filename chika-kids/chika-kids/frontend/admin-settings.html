@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„Ù…ØªØ¬Ø±</title>
+    <link rel="icon" href="images2/html.gnn.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #292826;
+            --primary-light: #3b3936;
+            --accent: #ff4f91;
+            --accent-dark: #e52d70;
+            --blue: #65b7e8;
+            --green: #20b26b;
+            --yellow: #ffd45c;
+            --red: #dc3545;
+            --bg: #f5f6f8;
+            --card: #ffffff;
+            --text: #292826;
+            --muted: #777;
+            --border: #e7e7e7;
+            --radius: 18px;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--text); font-family: "Tajawal", sans-serif; }
+        button, input, textarea, select { font-family: inherit; }
+        .admin-header {
+            background: var(--primary); color: white; min-height: 72px; padding: 12px 22px;
+            display: flex; align-items: center; justify-content: space-between; gap: 20px;
+            position: sticky; top: 0; z-index: 1000; box-shadow: 0 3px 15px rgba(0,0,0,.12);
+        }
+        .brand-area { display: flex; align-items: center; gap: 13px; }
+        .brand-logo { width: 48px; height: 48px; object-fit: cover; border-radius: 13px; background: white; padding: 3px; }
+        .brand-title { margin: 0; font-size: 19px; font-weight: 800; }
+        .brand-subtitle { margin: 2px 0 0; font-size: 12px; opacity: .7; }
+        .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .header-actions a, .header-actions button {
+            border: 0; text-decoration: none; border-radius: 10px; padding: 9px 13px; font-weight: 700; font-size: 13px;
+        }
+        .btn-home { color: white; background: rgba(255,255,255,.1); }
+        .btn-save-top { color: white; background: var(--accent); }
+        .btn-logout { color: white; background: rgba(220,53,69,.25); }
+        .layout { display: grid; grid-template-columns: 245px minmax(0, 1fr); min-height: calc(100vh - 72px); }
+        .sidebar {
+            background: #fff; border-left: 1px solid var(--border); padding: 18px 12px;
+            position: sticky; top: 72px; height: calc(100vh - 72px); overflow-y: auto;
+        }
+        .sidebar-title { padding: 8px 13px 15px; color: var(--muted); font-size: 12px; font-weight: 800; }
+        .side-link {
+            width: 100%; display: flex; align-items: center; gap: 11px; border: 0; background: transparent;
+            padding: 11px 13px; margin-bottom: 3px; border-radius: 11px; color: #555; font-weight: 600;
+            text-align: right; cursor: pointer;
+        }
+        .side-link:hover, .side-link.active { background: #fff0f6; color: var(--accent-dark); }
+        .side-link i { width: 20px; font-size: 17px; }
+        .main { padding: 25px 25px 95px; min-width: 0; }
+        .page-title { margin-bottom: 22px; }
+        .page-title h1 { margin: 0; font-size: 27px; font-weight: 800; }
+        .page-title p { margin: 7px 0 0; color: var(--muted); }
+        .section { display: none; }
+        .section.active { display: block; }
+        .section-card {
+            background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 22px; margin-bottom: 20px; box-shadow: 0 3px 15px rgba(0,0,0,.025);
+        }
+        .section-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 15px;
+            margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+        }
+        .section-head h2 { margin: 0; font-size: 19px; font-weight: 800; }
+        .section-head p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+        .section-icon {
+            width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+            background: #fff0f6; color: var(--accent-dark); font-size: 19px;
+        }
+        .head-title { display: flex; align-items: center; gap: 12px; }
+        .form-label { font-size: 13px; font-weight: 800; margin-bottom: 7px; }
+        .form-control, .form-select { border-radius: 11px; min-height: 44px; border-color: #ddd; }
+        .form-control-color { width: 52px; padding: 4px; cursor: pointer; }
+        textarea.form-control { min-height: 110px; resize: vertical; }
+        .form-control:focus, .form-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,79,145,.1); }
+        .btn-main { border: 0; border-radius: 10px; background: var(--primary); color: white; padding: 10px 16px; font-weight: 700; }
+        .btn-main:hover { background: var(--primary-light); color: white; }
+        .btn-pink { border: 0; border-radius: 10px; background: var(--accent); color: white; padding: 10px 16px; font-weight: 700; }
+        .btn-pink:hover { background: var(--accent-dark); color: white; }
+        .btn-light-custom { border: 1px solid var(--border); border-radius: 10px; background: white; color: var(--text); padding: 9px 14px; font-weight: 700; }
+        .btn-danger-custom { border: 0; border-radius: 9px; background: #fff0f0; color: var(--red); padding: 8px 11px; font-weight: 700; }
+        .preview-box {
+            width: 150px; height: 110px; border: 2px dashed #ddd; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center; overflow: hidden; background: #fafafa; margin-bottom: 10px;
+        }
+        .preview-box img { width: 100%; height: 100%; object-fit: contain; }
+        .offers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+        .offer-home-card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+            box-shadow: 0 6px 22px rgba(41, 40, 38, .06); display: flex; flex-direction: column;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .offer-home-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(41, 40, 38, .11); }
+        .offer-home-media { position: relative; aspect-ratio: 4 / 3; background: #fff8f2; overflow: hidden; }
+        .offer-home-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .offer-discount-badge {
+            position: absolute; top: 12px; right: 12px; background: var(--accent); color: #fff;
+            font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(229, 45, 112, .25);
+        }
+        .offer-home-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+        .offer-home-title { margin: 0; font-size: 17px; font-weight: 800; color: var(--text); }
+        .offer-home-desc {
+            margin: 0; font-size: 13px; color: var(--muted); line-height: 1.65;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .offer-price-row { margin-top: auto; padding-top: 8px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+        .offer-price-new { font-size: 19px; font-weight: 800; color: var(--accent-dark); }
+        .offer-price-old { font-size: 13px; color: #999; text-decoration: line-through; }
+        .offer-home-actions {
+            padding: 12px 16px; border-top: 1px solid var(--border); background: #fcfbfa;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+        }
+        .offer-home-actions button { border: 0; border-radius: 10px; padding: 9px 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .sidebar-items { display: grid; gap: 10px; }
+        .sidebar-item {
+            display: grid; grid-template-columns: 45px 1fr 120px 100px 90px; gap: 10px;
+            align-items: center; padding: 12px; border: 1px solid var(--border); border-radius: 13px; background: #fff;
+        }
+        .drag-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 9px; background: #f5f5f5; color: #777; }
+        .faq-item { border: 1px solid var(--border); border-radius: 13px; padding: 14px; margin-bottom: 10px; }
+        .faq-top { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; margin-bottom: 10px; }
+        .feature-item { border: 1px solid var(--border); border-radius: 13px; padding: 14px; margin-bottom: 10px; }
+        .empty-state { text-align: center; padding: 50px 20px; color: #888; border: 2px dashed #ddd; border-radius: 15px; }
+        .loading { text-align: center; padding: 40px; color: #888; }
+        .toast-container { z-index: 2000; }
+        .save-bar {
+            position: fixed; bottom: 20px; left: 25px; right: 25px; max-width: 650px; margin: auto;
+            background: var(--primary); color: white; padding: 12px 16px; border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.22); display: flex; align-items: center; justify-content: space-between;
+            gap: 15px; z-index: 900;
+        }
+        .save-bar button { border: 0; background: var(--accent); color: white; border-radius: 9px; padding: 9px 16px; font-weight: 800; }
+        .modal-content { border: 0; border-radius: 18px; overflow: hidden; }
+        .modal-header { background: var(--primary); color: white; border: 0; }
+        .modal-header .btn-close { filter: invert(1); }
+        @media (max-width: 1100px) { .sidebar-item { grid-template-columns: 40px 1fr 100px 80px; } }
+        @media (max-width: 850px) {
+            .layout { display: block; }
+            .sidebar {
+                position: fixed; right: -280px; top: 72px; width: 270px; z-index: 1100;
+                transition: .25s; box-shadow: -5px 0 25px rgba(0,0,0,.15);
+            }
+            .sidebar.open { right: 0; }
+            .main { padding: 16px 16px 95px; }
+            .mobile-menu { display: inline-flex !important; }
+        }
+        @media (min-width: 851px) { .mobile-menu { display: none !important; } }
+        @media (max-width: 600px) {
+            .admin-header { padding: 10px 12px; }
+            .brand-subtitle { display: none; }
+            .brand-title { font-size: 15px; }
+            .section-card { padding: 15px; }
+            .sidebar-item { grid-template-columns: 40px 1fr; }
+            .save-bar { left: 10px; right: 10px; bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="admin-header">
+    <div class="brand-area">
+        <button class="btn btn-dark mobile-menu" onclick="toggleSidebar()" style="border:0;">
+            <i class="bi bi-list"></i>
+        </button>
+        <img id="adminLogo" class="brand-logo" src="images2/html.gnn.png" alt="Logo">
+        <div>
+            <h1 class="brand-title" id="adminBrandTitle">Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„Ù…ØªØ¬Ø±</h1>
+            <p class="brand-subtitle" id="adminBrandSubtitle">Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ù…ØªØ¬Ø± ÙˆØ§Ù„Ù…Ø­ØªÙˆÙ‰ ÙˆØ§Ù„Ù…Ù†ØªØ¬Ø§Øª</p>
+        </div>
+    </div>
+    <div class="header-actions">
+        <a href="index.html" class="btn-home"><i class="bi bi-house"></i> Ø§Ù„Ù…ØªØ¬Ø±</a>
+        <button class="btn-save-top" onclick="saveSettings()"><i class="bi bi-check-lg"></i> Ø­ÙØ¸</button>
+        <button class="btn-logout" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Ø®Ø±ÙˆØ¬</button>
+    </div>
+</header>
+
+<div class="layout">
+    <aside class="sidebar" id="adminSidebar">
+        <div class="sidebar-title">Ø£Ù‚Ø³Ø§Ù… Ù„ÙˆØ­Ø© Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª</div>
+        <button class="side-link active" data-section="store" onclick="showSection('store', this)"><i class="bi bi-shop"></i> Ù…Ø¹Ù„ÙˆÙ…Ø§Øª Ø§Ù„Ù…ØªØ¬Ø±</button>
+        <button class="side-link" data-section="theme" onclick="showSection('theme', this)"><i class="bi bi-palette"></i> Ø§Ù„Ø£Ù„ÙˆØ§Ù† ÙˆØ§Ù„Ù…Ø¸Ù‡Ø±</button>
+        <button class="side-link" data-section="sidebar" onclick="showSection('sidebar', this)"><i class="bi bi-list"></i> Ø§Ù„Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ø¬Ø§Ù†Ø¨ÙŠØ©</button>
+        <button class="side-link" data-section="homepage" onclick="showSection('homepage', this)"><i class="bi bi-window"></i> Ø§Ù„ØµÙØ­Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©</button>
+        <button class="side-link" data-section="offers" onclick="showSection('offers', this)"><i class="bi bi-tags"></i> Ø§Ù„Ø¹Ø±ÙˆØ¶</button>
+        <button class="side-link" data-section="features" onclick="showSection('features', this)"><i class="bi bi-stars"></i> Ø§Ù„Ù…Ù…ÙŠØ²Ø§Øª</button>
+        <button class="side-link" data-section="shipping" onclick="showSection('shipping', this)"><i class="bi bi-truck"></i> Ø§Ù„Ø´Ø­Ù† ÙˆØ§Ù„Ø¯ÙØ¹</button>
+        <button class="side-link" data-section="email" onclick="showSection('email', this)"><i class="bi bi-envelope-at"></i> Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„Ø¨Ø±ÙŠØ¯</button>
+        <button class="side-link" data-section="contact" onclick="showSection('contact', this)"><i class="bi bi-telephone"></i> Ø§Ù„ØªÙˆØ§ØµÙ„</button>
+        <button class="side-link" data-section="about" onclick="showSection('about', this)"><i class="bi bi-info-circle"></i> Ù…Ù† Ù†Ø­Ù†</button>
+        <button class="side-link" data-section="faq" onclick="showSection('faq', this)"><i class="bi bi-question-circle"></i> Ø§Ù„Ø£Ø³Ø¦Ù„Ø© Ø§Ù„Ø´Ø§Ø¦Ø¹Ø©</button>
+        <button class="side-link" data-section="privacy" onclick="showSection('privacy', this)"><i class="bi bi-shield-check"></i> Ø§Ù„Ø®ØµÙˆØµÙŠØ©</button>
+    </aside>
+
+    <main class="main">
+        <div class="page-title">
+            <h1>Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„Ù…ØªØ¬Ø±</h1>
+            <p>ØªØ­ÙƒÙ… ÙÙŠ Ù…Ø¹Ù„ÙˆÙ…Ø§Øª Ø§Ù„Ù…ØªØ¬Ø±ØŒ Ø§Ù„Ù…Ø­ØªÙˆÙ‰ ÙˆØ§Ù„ØªØµÙ…ÙŠÙ… Ù…Ù† Ù…ÙƒØ§Ù† ÙˆØ§Ø­Ø¯.</p>
+        </div>
+
+        <!-- STORE -->
+        <section class="section active" id="section-store">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-shop"></i></div>
+                        <div><h2>Ù…Ø¹Ù„ÙˆÙ…Ø§Øª Ø§Ù„Ù…ØªØ¬Ø±</h2><p>Ø§Ù„Ù…Ø¹Ù„ÙˆÙ…Ø§Øª Ø§Ù„Ø£Ø³Ø§Ø³ÙŠØ© Ø§Ù„ØªÙŠ ØªØ¸Ù‡Ø± Ù„Ù„Ø²ÙˆØ§Ø±.</p></div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Ø§Ø³Ù… Ø§Ù„Ù…ØªØ¬Ø±</label>
+                        <input id="storeName" class="form-control" placeholder="Ø§Ø³Ù… Ø§Ù„Ù…ØªØ¬Ø±">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Ø§Ù„ÙˆØµÙ Ø§Ù„Ù…Ø®ØªØµØ±</label>
+                        <input id="storeSubtitle" class="form-control" placeholder="ÙˆØµÙ Ù…Ø®ØªØµØ± Ù„Ù„Ù…ØªØ¬Ø±">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">ÙˆØµÙ Ø¥Ø¶Ø§ÙÙŠ</label>
+                        <textarea id="storeDescription" class="form-control" placeholder="Ø§ÙƒØªØ¨ ÙˆØµÙÙ‹Ø§ Ø¹Ø§Ù…Ù‹Ø§ Ø¹Ù† Ø§Ù„Ù…ØªØ¬Ø±..."></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Ø§Ù„Ù†Øµ Ø§Ù„Ø¥Ø¶Ø§ÙÙŠ ÙÙŠ Ø±Ø£Ø³ Ø§Ù„Ù…ÙˆÙ‚Ø¹</label>
+                        <input id="storeExtraText" class="form-control" placeholder="Ù…Ø«Ø§Ù„: ØªÙˆØµÙŠÙ„ Ø³Ø±ÙŠØ¹ Ù„Ø¬Ù…ÙŠØ¹ Ø§Ù„Ù…Ù†Ø§Ø·Ù‚">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Ø§Ù„Ù†Øµ Ø§Ù„Ù…ØªØ­Ø±Ùƒ</label>
+                        <input id="movingText" class="form-control" placeholder="Ø§Ù„Ù†Øµ Ø§Ù„Ø°ÙŠ ÙŠØ¸Ù‡Ø± ÙÙŠ Ø§Ù„Ø´Ø±ÙŠØ· Ø§Ù„Ù…ØªØ­Ø±Ùƒ">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-image"></i></div>
+                        <div><h2>Ø´Ø¹Ø§Ø± Ø§Ù„Ù…ØªØ¬Ø±</h2><p>Ø§Ù„ØµÙˆØ±Ø© Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù…Ø© ÙƒØ´Ø¹Ø§Ø± Ù„Ù„Ù…ØªØ¬Ø±.</p></div>
+                    </div>
+                </div>
+                <div class="row align-items-end g-4">
+                    <div class="col-md-auto">
+                        <div class="preview-box"><img id="logoPreview" src="images2/html.gnn.png" alt="Ø§Ù„Ø´Ø¹Ø§Ø±"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Ø§Ø®ØªÙŠØ§Ø± Ø§Ù„Ø´Ø¹Ø§Ø±</label>
+                        <input type="file" id="logoFile" class="form-control" accept="image/jpeg,image/png,image/webp" onchange="previewFile(this, 'logoPreview')">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- THEME -->
+        <section class="section" id="section-theme">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-palette"></i></div>
+                        <div>
+                            <h2>Ø§Ù„Ø£Ù„ÙˆØ§Ù† ÙˆØ§Ù„Ù…Ø¸Ù‡Ø±</h2>
+                            <p>ØªØ®ØµÙŠØµ Ø£Ù„ÙˆØ§Ù† Ø§Ù„ÙˆØ§Ø¬Ù‡Ø© ÙˆØªØ·Ø¨ÙŠÙ‚Ù‡Ø§ Ù…Ø¨Ø§Ø´Ø±Ø© Ø¹Ù„Ù‰ <code>index.html</code>.</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-light-custom" onclick="resetThemeDefaults()">
+                        <i class="bi bi-arrow-counterclockwise"></i> Ø§Ø³ØªØ¹Ø§Ø¯Ø© Ø§Ù„Ø§ÙØªØ±Ø§Ø¶ÙŠ
+                    </button>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Ø§Ù„Ù„ÙˆÙ† Ø§Ù„Ø£Ø³Ø§Ø³ÙŠ (Primary)</label>
+                        <div class="d-flex gap-2">
+                            <input type="color" id="themePrimaryPicker" class="form-control form-control-color" value="#ff4f91" oninput="syncColorPair('themePrimaryPicker','themePrimaryHex')">
+                            <input type="text" id="themePrimaryHex" class="form-control" value="#ff4f91" maxlength="7" oninput="syncColorPair('themePrimaryHex','themePrimaryPicker')">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Ø§Ù„Ù„ÙˆÙ† Ø§Ù„Ø«Ø§Ù†ÙˆÙŠ (Secondary)</label>
+                        <div class="d-flex gap-2">
+                            <input type="color" id="themeSecondaryPicker" class="form-control form-control-color" value="#282522" oninput="syncColorPair('themeSecondaryPicker','themeSecondaryHex')">
+                            <input type="text" id="themeSecondaryHex" class="form-control" value="#282522" maxlength="7" oninput="syncColorPair('themeSecondaryHex','themeSecondaryPicker')">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Ù„ÙˆÙ† Ø§Ù„ØªÙ…ÙŠÙŠØ² ÙˆØ§Ù„Ø£Ø²Ø±Ø§Ø± (Accent)</label>
+                        <div class="d-flex gap-2">
+                            <input type="color" id="themeAccentPicker" class="form-control form-control-color" value="#e52d70" oninput="syncColorPair('themeAccentPicker','themeAccentHex')">
+                            <input type="text" id="themeAccentHex" class="form-control" value="#e52d70" maxlength="7" oninput="syncColorPair('themeAccentHex','themeAccentPicker')">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Ù„ÙˆÙ† Ø®Ù„ÙÙŠØ© Ø§Ù„Ù…ÙˆÙ‚Ø¹ (Background)</label>
+                        <div class="d-flex gap-2">
+                            <input type="color" id="themeBgPicker" class="form-control form-control-color" value="#fffaf7" oninput="syncColorPair('themeBgPicker','themeBgHex')">
+                            <input type="text" id="themeBgHex" class="form-control" value="#fffaf7" maxlength="7" oninput="syncColorPair('themeBgHex','themeBgPicker')">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Ù„ÙˆÙ† Ø§Ù„Ù†ØµÙˆØµ (Text)</label>
+                        <div class="d-flex gap-2">
+                            <input type="color" id="themeTextPicker" class="form-control form-control-color" value="#302b28" oninput="syncColorPair('themeTextPicker','themeTextHex')">
+                            <input type="text" id="themeTextHex" class="form-control" value="#302b28" maxlength="7" oninput="syncColorPair('themeTextHex','themeTextPicker')">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Ù„ÙˆÙ† Ø®Ù„ÙÙŠØ© Ø§Ù„Ø´Ø±ÙŠØ· Ø§Ù„Ø¹Ù„ÙˆÙŠ (Header BG)</label>
+                        <div class="d-flex gap-2">
+                            <input type="color" id="themeHeaderBgPicker" class="form-control form-control-color" value="#282522" oninput="syncColorPair('themeHeaderBgPicker','themeHeaderBgHex')">
+                            <input type="text" id="themeHeaderBgHex" class="form-control" value="#282522" maxlength="7" oninput="syncColorPair('themeHeaderBgHex','themeHeaderBgPicker')">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIDEBAR -->
+        <section class="section" id="section-sidebar">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-list"></i></div>
+                        <div><h2>Ø§Ù„Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ø¬Ø§Ù†Ø¨ÙŠØ©</h2><p>ÙŠÙ…ÙƒÙ†Ùƒ ØªØºÙŠÙŠØ± Ø§Ù„Ø§Ø³Ù… ÙˆØ§Ù„ØªØ±ØªÙŠØ¨ ÙˆØ¥Ø¸Ù‡Ø§Ø± Ø£Ùˆ Ø¥Ø®ÙØ§Ø¡ Ø§Ù„Ø¹Ù†Ø§ØµØ±.</p></div>
+                    </div>
+                    <button class="btn-pink" onclick="addSidebarItem()"><i class="bi bi-plus-lg"></i> Ø¥Ø¶Ø§ÙØ© Ø¹Ù†ØµØ±</button>
+                </div>
+                <div id="sidebarItems" class="sidebar-items"><div class="loading">Ø¬Ø§Ø±ÙŠ Ø§Ù„ØªØ­Ù…ÙŠÙ„...</div></div>
+            </div>
+        </section>
+
+        <!-- HOMEPAGE -->
+        <section class="section" id="section-homepage">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-window"></i></div>
+                        <div><h2>ÙˆØ§Ø¬Ù‡Ø© Ø§Ù„ØµÙØ­Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©</h2><p>Ø¥Ø¹Ø¯Ø§Ø¯ Ø§Ù„ØµÙˆØ±Ø© ÙˆØ§Ù„Ø¹Ù†Ø§ÙˆÙŠÙ† Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©.</p></div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Ø¹Ù†ÙˆØ§Ù† Ø§Ù„Ù‚Ø³Ù… Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠ</label>
+                        <input id="heroTitle" class="form-control" placeholder="Ø§Ù„Ø¹Ù†ÙˆØ§Ù† Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠ">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Ø§Ù„Ù†Øµ Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠ</label>
+                        <input id="heroText" class="form-control" placeholder="Ø§Ù„Ù†Øµ Ø§Ù„Ø°ÙŠ ÙŠØ¸Ù‡Ø± Ø£Ø³ÙÙ„ Ø§Ù„Ø¹Ù†ÙˆØ§Ù†">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Ø¹Ù†ÙˆØ§Ù† Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª</label>
+                        <input id="productsSectionTitle" class="form-control" placeholder="Ù…Ù†ØªØ¬Ø§ØªÙ†Ø§">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Ø¹Ù†ÙˆØ§Ù† Ø§Ù„ØªØµÙ†ÙŠÙØ§Øª</label>
+                        <input id="categoriesSectionTitle" class="form-control" placeholder="Ø§Ù„ØªØµÙ†ÙŠÙØ§Øª">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-image"></i></div>
+                        <div><h2>Ø§Ù„ØµÙˆØ±Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©</h2><p>Ø§Ù„ØµÙˆØ±Ø© Ø§Ù„ÙƒØ¨ÙŠØ±Ø© Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù…Ø© ÙÙŠ ÙˆØ§Ø¬Ù‡Ø© Ø§Ù„Ù…ØªØ¬Ø±.</p></div>
+                    </div>
+                </div>
+                <div class="row align-items-end g-4">
+                    <div class="col-md-5">
+                        <div class="preview-box" style="width:100%;height:190px;"><img id="heroPreview" src="" alt="Ø§Ù„ØµÙˆØ±Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Ø§Ø®ØªÙŠØ§Ø± Ø§Ù„ØµÙˆØ±Ø©</label>
+                        <input type="file" id="heroFile" class="form-control" accept="image/jpeg,image/png,image/webp" onchange="previewFile(this, 'heroPreview')">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-megaphone"></i></div>
+                        <div><h2>Ø§Ù„Ø´Ø±ÙŠØ· Ø§Ù„ØªØ±ÙˆÙŠØ¬ÙŠ</h2><p>Ù…Ø­ØªÙˆÙ‰ Ø§Ù„Ø¹Ø±Ø¶ Ø£Ùˆ Ø§Ù„Ø±Ø³Ø§Ù„Ø© Ø§Ù„ØªØ±ÙˆÙŠØ¬ÙŠØ©.</p></div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Ø¹Ù†ÙˆØ§Ù† Ø§Ù„Ø¹Ø±Ø¶</label>
+                        <input id="promoTitle" class="form-control" placeholder="Ø¹Ù†ÙˆØ§Ù† Ø§Ù„Ø¹Ø±Ø¶">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Ù†Øµ Ø§Ù„Ø²Ø±</label>
+                        <input id="promoButtonText" class="form-control" placeholder="ØªØ³ÙˆÙ‚ Ø§Ù„Ø¢Ù†">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">ÙˆØµÙ Ø§Ù„Ø¹Ø±Ø¶</label>
+                        <textarea id="promoText" class="form-control"></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OFFERS -->
+        <section class="section" id="section-offers">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-tags"></i></div>
+                        <div><h2>Ø§Ù„Ø¹Ø±ÙˆØ¶ Ø§Ù„Ù…Ø³ØªÙ‚Ù„Ø©</h2><p>Ø¨Ø·Ø§Ù‚Ø§Øª Ø§Ù„Ø¹Ø±ÙˆØ¶ Ù…Ø³ØªÙ‚Ù„Ø© ØªÙ…Ø§Ù…Ø§Ù‹ Ø¹Ù† Ø¨Ø·Ø§Ù‚Ø§Øª Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª.</p></div>
+                    </div>
+                    <button class="btn-pink" onclick="openOfferModal()"><i class="bi bi-plus-lg"></i> Ø¥Ø¶Ø§ÙØ© Ø¨Ø·Ø§Ù‚Ø© Ø¹Ø±Ø¶</button>
+                </div>
+                <div id="offersContainer" class="offers-grid"><div class="empty-state" style="grid-column:1/-1">Ù„Ø§ ØªÙˆØ¬Ø¯ Ø¹Ø±ÙˆØ¶ Ø­Ø§Ù„ÙŠØ§Ù‹.</div></div>
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section class="section" id="section-features">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-stars"></i></div>
+                        <div><h2>Ù…Ù…ÙŠØ²Ø§Øª Ø§Ù„Ù…ØªØ¬Ø±</h2><p>Ø§Ù„Ù†Ù‚Ø§Ø· Ø§Ù„ØªÙŠ ØªØ±ÙŠØ¯ Ø¥Ø¨Ø±Ø§Ø²Ù‡Ø§ Ù„Ù„Ø¹Ù…Ù„Ø§Ø¡.</p></div>
+                    </div>
+                    <button class="btn-pink" onclick="addFeature()"><i class="bi bi-plus-lg"></i> Ø¥Ø¶Ø§ÙØ© Ù…ÙŠØ²Ø©</button>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Ø¹Ù†ÙˆØ§Ù† Ø§Ù„Ù‚Ø³Ù…</label>
+                        <input id="featuresSectionTitle" class="form-control" placeholder="Ù„Ù…Ø§Ø°Ø§ Ù†Ø­Ù†ØŸ">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Ø§Ù„ÙˆØµÙ Ø§Ù„ÙØ±Ø¹ÙŠ</label>
+                        <input id="featuresSectionSubtitle" class="form-control" placeholder="Ù†Ø­Ø±Øµ Ø¹Ù„Ù‰ ØªÙ‚Ø¯ÙŠÙ… ØªØ¬Ø±Ø¨Ø© ØªØ³ÙˆÙ‚ Ù…Ø±ÙŠØ­Ø©.">
+                    </div>
+                </div>
+                <div id="featuresContainer"></div>
+            </div>
+        </section>
+
+        <!-- SHIPPING -->
+        <section class="section" id="section-shipping">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-truck"></i></div>
+                        <div><h2>Ø§Ù„Ø´Ø­Ù† ÙˆØ§Ù„Ø¯ÙØ¹</h2><p>Ù…Ø¹Ù„ÙˆÙ…Ø§Øª Ø§Ù„Ø´Ø­Ù† ÙˆØ·Ø±Ù‚ Ø§Ù„Ø¯ÙØ¹ Ø§Ù„Ù…ØªÙˆÙØ±Ø©.</p></div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Ù†Øµ Ø§Ù„ØªÙˆØµÙŠÙ„</label>
+                        <input id="shippingText" class="form-control" placeholder="Ø§Ù„ØªÙˆØµÙŠÙ„ Ø¥Ù„Ù‰ 58 ÙˆÙ„Ø§ÙŠØ©">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Ø·Ø±ÙŠÙ‚Ø© Ø§Ù„Ø¯ÙØ¹</label>
+                        <input id="paymentText" class="form-control" placeholder="Ø§Ù„Ø¯ÙØ¹ Ø¹Ù†Ø¯ Ø§Ù„Ø§Ø³ØªÙ„Ø§Ù…">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">ØªÙØ§ØµÙŠÙ„ Ø¥Ø¶Ø§ÙÙŠØ© Ù„Ù„Ø´Ø­Ù†</label>
+                        <textarea id="shippingDetails" class="form-control" placeholder="Ø§ÙƒØªØ¨ Ù…Ø¯Ø© Ø§Ù„ØªÙˆØµÙŠÙ„ Ø£Ùˆ Ø£ÙŠ Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ù„Ù„Ø¹Ù…ÙŠÙ„..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EMAIL SETTINGS -->
+        <section class="section" id="section-email">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-envelope-at"></i></div>
+                        <div>
+                            <h2>Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„Ø¨Ø±ÙŠØ¯ ÙˆØ§Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§Øª</h2>
+                            <p>ØªØ­Ø¯ÙŠØ¯ Ø¨Ø±ÙŠØ¯ Ø§Ù„Ø¥Ø±Ø³Ø§Ù„ØŒ Ø±Ù…Ø² Ù‚ÙˆÙ‚Ù„ Ø§Ù„Ø³Ø±ÙŠ Ù„Ù„ØªØ·Ø¨ÙŠÙ‚Ø§ØªØŒ ÙˆØ¨Ø±ÙŠØ¯ Ø§Ø³ØªÙ‚Ø¨Ø§Ù„ Ø§Ù„Ø·Ù„Ø¨Ø§Øª.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Ø¨Ø±ÙŠØ¯ Ø§Ù„Ø¥Ø±Ø³Ø§Ù„ (EMAIL_USER)</label>
+                        <input id="emailUser" type="email" class="form-control" placeholder="example@gmail.com">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Ø¨Ø±ÙŠØ¯ Ø§Ø³ØªÙ‚Ø¨Ø§Ù„ Ø§Ù„Ø·Ù„Ø¨Ø§Øª (ORDER_RECEIVER_EMAIL)</label>
+                        <input id="orderReceiverEmail" type="email" class="form-control" placeholder="orders@gmail.com">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Ø±Ù…Ø² Ù‚ÙˆÙ‚Ù„ Ø§Ù„Ø³Ø±ÙŠ Ù„Ù„ØªØ·Ø¨ÙŠÙ‚Ø§Øª (EMAIL_PASS)</label>
+                        <div class="input-group">
+                            <input id="emailPass" type="password" class="form-control" placeholder="Ø£Ø¯Ø®Ù„ Ø±Ù…Ø² Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ Ø§Ù„Ù…ÙƒÙˆÙ‘Ù† Ù…Ù† 16 Ø­Ø±ÙØ§Ù‹ (Ø§ØªØ±ÙƒÙ‡ ÙØ§Ø±ØºØ§Ù‹ Ù„Ù„Ø¥Ø¨Ù‚Ø§Ø¡ Ø¹Ù„Ù‰ Ø§Ù„Ø­Ø§Ù„ÙŠ)">
+                            <button class="btn btn-light-custom" type="button" onclick="toggleEmailPass()">
+                                <i class="bi bi-eye" id="emailPassIcon"></i>
+                            </button>
+                        </div>
+                        <small class="text-muted">ÙŠØªÙ… Ø§Ø³ØªØ®Ø¯Ø§Ù… Ù‡Ø°Ø§ Ø§Ù„Ø±Ù…Ø² Ù…Ø¹ <code>EMAIL_USER</code> Ù„Ø¥Ø±Ø³Ø§Ù„ Ø¥Ø´Ø¹Ø§Ø±Ø§Øª Ø§Ù„Ø·Ù„Ø¨Ø§Øª Ø¹Ø¨Ø± Gmail SMTP.</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section" id="section-contact">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-telephone"></i></div>
+                        <div><h2>Ù…Ø¹Ù„ÙˆÙ…Ø§Øª Ø§Ù„ØªÙˆØ§ØµÙ„</h2><p>ØªØ¸Ù‡Ø± Ù„Ù„Ø²ÙˆØ§Ø± ÙÙŠ Ù‚Ø³Ù… Ø§ØªØµÙ„ Ø¨Ù†Ø§ ÙˆØ§Ù„Ø´Ø±ÙŠØ· Ø§Ù„Ø¬Ø§Ù†Ø¨ÙŠ.</p></div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6"><label class="form-label">Ø±Ù‚Ù… Ø§Ù„Ù‡Ø§ØªÙ</label><input id="contactPhone" class="form-control"></div>
+                    <div class="col-md-6"><label class="form-label">Ø§Ù„Ø¨Ø±ÙŠØ¯ Ø§Ù„Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠ</label><input id="contactEmail" type="email" class="form-control"></div>
+                    <div class="col-md-6"><label class="form-label">ÙˆØ§ØªØ³Ø§Ø¨</label><input id="contactWhatsapp" class="form-control"></div>
+                    <div class="col-md-6"><label class="form-label">Ø§Ù„Ø¹Ù†ÙˆØ§Ù†</label><input id="contactAddress" class="form-control"></div>
+                    <div class="col-md-6"><label class="form-label">Ø±Ø§Ø¨Ø· Facebook</label><input id="contactFacebook" class="form-control"></div>
+                    <div class="col-md-6"><label class="form-label">Ø±Ø§Ø¨Ø· Instagram</label><input id="contactInstagram" class="form-control"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section" id="section-about">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-info-circle"></i></div>
+                        <div><h2>Ù…Ù† Ù†Ø­Ù†</h2><p>Ù†Ø¨Ø°Ø© Ø¹Ù† Ø§Ù„Ù…ØªØ¬Ø± ÙˆØµÙˆØ±ØªÙ‡ Ø§Ù„ØªØ¹Ø±ÙŠÙÙŠØ©.</p></div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-12"><label class="form-label">Ø¹Ù†ÙˆØ§Ù† Ø§Ù„Ù‚Ø³Ù…</label><input id="aboutTitle" class="form-control"></div>
+                    <div class="col-12"><label class="form-label">Ø§Ù„Ù†Øµ Ø§Ù„ØªØ¹Ø±ÙŠÙÙŠ</label><textarea id="aboutText" class="form-control" rows="5"></textarea></div>
+                    <div class="col-md-5"><div class="preview-box" style="width:100%;height:190px;"><img id="aboutPreview" src="" alt="ØµÙˆØ±Ø© Ù…Ù† Ù†Ø­Ù†"></div></div>
+                    <div class="col-md-6 d-flex align-items-end">
+                        <div class="w-100">
+                            <label class="form-label">ØªØºÙŠÙŠØ± Ø§Ù„ØµÙˆØ±Ø©</label>
+                            <input type="file" id="aboutFile" class="form-control" accept="image/jpeg,image/png,image/webp" onchange="previewFile(this, 'aboutPreview')">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section" id="section-faq">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-question-circle"></i></div>
+                        <div><h2>Ø§Ù„Ø£Ø³Ø¦Ù„Ø© Ø§Ù„Ø´Ø§Ø¦Ø¹Ø©</h2><p>Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø£Ø³Ø¦Ù„Ø© ÙˆØ§Ù„Ø£Ø¬ÙˆØ¨Ø© Ø§Ù„Ù…Ø¹Ø±ÙˆØ¶Ø© Ù„Ù„Ø¹Ù…Ù„Ø§Ø¡.</p></div>
+                    </div>
+                    <button class="btn-pink" onclick="addFaq()"><i class="bi bi-plus-lg"></i> Ø¥Ø¶Ø§ÙØ© Ø³Ø¤Ø§Ù„</button>
+                </div>
+                <div id="faqContainer"></div>
+            </div>
+        </section>
+
+        <!-- PRIVACY -->
+        <section class="section" id="section-privacy">
+            <div class="section-card">
+                <div class="section-head">
+                    <div class="head-title">
+                        <div class="section-icon"><i class="bi bi-shield-check"></i></div>
+                        <div><h2>Ø³ÙŠØ§Ø³Ø© Ø§Ù„Ø®ØµÙˆØµÙŠØ©</h2><p>Ù…Ø­ØªÙˆÙ‰ ØµÙØ­Ø© Ø§Ù„Ø®ØµÙˆØµÙŠØ© ÙˆØ§Ù„Ø´Ø±ÙˆØ·.</p></div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-12"><label class="form-label">Ø¹Ù†ÙˆØ§Ù† Ø§Ù„ØµÙØ­Ø©</label><input id="privacyTitle" class="form-control"></div>
+                    <div class="col-12"><label class="form-label">Ù…Ø­ØªÙˆÙ‰ Ø§Ù„Ø³ÙŠØ§Ø³Ø©</label><textarea id="privacyText" class="form-control" rows="8"></textarea></div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div class="save-bar">
+    <span>Ù„Ø§ ØªÙ†Ø³ÙŽ Ø­ÙØ¸ Ø§Ù„ØªØºÙŠÙŠØ±Ø§Øª Ù„ØªØ·Ø¨ÙŠÙ‚Ù‡Ø§ Ø¹Ù„Ù‰ Ø§Ù„Ù…ØªØ¬Ø±</span>
+    <button type="button" onclick="saveSettings()"><i class="bi bi-check2-circle"></i> Ø­ÙØ¸ Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª</button>
+</div>
+
+<!-- Offer Modal -->
+<div class="modal fade" id="offerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="offerModalTitle">Ø¥Ø¶Ø§ÙØ© Ø¹Ø±Ø¶ Ø¬Ø¯ÙŠØ¯</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Ø¥ØºÙ„Ø§Ù‚"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="offerIndex" value="-1">
+                <div class="mb-3">
+                    <label class="form-label">Ø§Ø³Ù… Ø§Ù„Ø¹Ø±Ø¶</label>
+                    <input id="offerName" class="form-control" placeholder="Ù…Ø«Ø§Ù„: Ø¨Ø§Ù‚Ø© Ø§Ù„ØªÙˆÙÙŠØ±">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">ÙˆØµÙ Ø§Ù„Ø¹Ø±Ø¶</label>
+                    <textarea id="offerDesc" class="form-control" rows="2"></textarea>
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <label class="form-label">Ø§Ù„Ø³Ø¹Ø± Ø§Ù„Ù‚Ø¯ÙŠÙ… (Ø¯Ø¬)</label>
+                        <input id="offerOldPrice" type="number" class="form-control" min="0">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">Ø³Ø¹Ø± Ø§Ù„Ø¹Ø±Ø¶ (Ø¯Ø¬)</label>
+                        <input id="offerNewPrice" type="number" class="form-control" min="0">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Ø±Ø§Ø¨Ø· Ø§Ù„ØµÙˆØ±Ø©</label>
+                    <input id="offerImage" class="form-control" placeholder="images2/...">
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="offerActive" checked>
+                    <label class="form-check-label" for="offerActive">ØªÙØ¹ÙŠÙ„ Ø§Ù„Ø¹Ø±Ø¶</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light-custom" data-bs-dismiss="modal">Ø¥Ù„ØºØ§Ø¡</button>
+                <button type="button" class="btn btn-pink" onclick="saveOfferModal()">Ø­ÙØ¸ Ø§Ù„Ø¹Ø±Ø¶</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast-container position-fixed top-0 start-0 p-3">
+    <div id="appToast" class="toast align-items-center text-bg-dark border-0" role="alert">
+        <div class="d-flex">
+            <div class="toast-body" id="appToastBody">ØªÙ… Ø§Ù„Ø­ÙØ¸ Ø¨Ù†Ø¬Ø§Ø­</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const API_URL = "https://site-web-backend.vercel.app/api";
+const DEFAULT_THEME = {
+    primaryColor: "#ff4f91",
+    secondaryColor: "#282522",
+    accentColor: "#e52d70",
+    backgroundColor: "#fffaf7",
+    textColor: "#302b28",
+    headerBgColor: "#282522"
+};
+
+let currentSettings = {};
+let sidebarItems = [];
+let offersList = [];
+let featuresList = [];
+let faqList = [];
+let offerModalInstance = null;
+
+function el(id) { return document.getElementById(id); }
+function showToast(msg, isError = false) {
+    const toastEl = el("appToast");
+    toastEl.className = `toast align-items-center border-0 ${isError ? "text-bg-danger" : "text-bg-success"}`;
+    el("appToastBody").textContent = msg;
+    bootstrap.Toast.getOrCreateInstance(toastEl).show();
+}
+function isHexColor(v) { return typeof v === "string" && /^#[0-9A-Fa-f]{6}$/.test(v.trim()); }
+function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); }
+function syncColorPair(sourceId, targetId) {
+    const src = el(sourceId);
+    const dst = el(targetId);
+    if (!src || !dst) return;
+    if (isHexColor(src.value)) dst.value = src.value.trim();
+}
+function fillThemeForm(theme = {}) {
+    const t = { ...DEFAULT_THEME, ...(theme || {}) };
+    [
+        ["themePrimaryPicker", "themePrimaryHex", t.primaryColor],
+        ["themeSecondaryPicker", "themeSecondaryHex", t.secondaryColor],
+        ["themeAccentPicker", "themeAccentHex", t.accentColor],
+        ["themeBgPicker", "themeBgHex", t.backgroundColor],
+        ["themeTextPicker", "themeTextHex", t.textColor],
+        ["themeHeaderBgPicker", "themeHeaderBgHex", t.headerBgColor]
+    ].forEach(([p, h, val]) => {
+        const safe = isHexColor(val) ? val : "#000000";
+        if (el(p)) el(p).value = safe;
+        if (el(h)) el(h).value = safe;
+    });
+}
+function collectThemeFromForm() {
+    const read = (id, fb) => isHexColor(el(id)?.value) ? el(id).value.trim() : fb;
+    return {
+        primaryColor: read("themePrimaryHex", DEFAULT_THEME.primaryColor),
+        secondaryColor: read("themeSecondaryHex", DEFAULT_THEME.secondaryColor),
+        accentColor: read("themeAccentHex", DEFAULT_THEME.accentColor),
+        backgroundColor: read("themeBgHex", DEFAULT_THEME.backgroundColor),
+        textColor: read("themeTextHex", DEFAULT_THEME.textColor),
+        headerBgColor: read("themeHeaderBgHex", DEFAULT_THEME.headerBgColor)
+    };
+}
+function resetThemeDefaults() { fillThemeForm(DEFAULT_THEME); }
+
+function toggleEmailPass() {
+    const input = el("emailPass");
+    const icon = el("emailPassIcon");
+    if (!input || !icon) return;
+    if (input.type === "password") {
+        input.type = "text";
+        icon.className = "bi bi-eye-slash";
+    } else {
+        input.type = "password";
+        icon.className = "bi bi-eye";
+    }
+}
+
+function toggleSidebar() { el("adminSidebar")?.classList.toggle("open"); }
+function showSection(name, btn) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    el(`section-${name}`)?.classList.add("active");
+    document.querySelectorAll(".side-link").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    el("adminSidebar")?.classList.remove("open");
+}
+function previewFile(input, imgId) {
+    const file = input.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => { if (el(imgId)) el(imgId).src = e.target.result; };
+    reader.readAsDataURL(file);
+}
+function logout() {
+    localStorage.removeItem("adminToken");
+    window.location.href = "admin-login.html";
+}
+
+function renderSidebarItems() {
+    const c = el("sidebarItems");
+    if (!c) return;
+    if (!sidebarItems.length) {
+        c.innerHTML = `<div class="empty-state">Ù„Ø§ ØªÙˆØ¬Ø¯ Ø¹Ù†Ø§ØµØ± ÙÙŠ Ø§Ù„Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ø¬Ø§Ù†Ø¨ÙŠØ©.</div>`;
+        return;
+    }
+    c.innerHTML = sidebarItems.map((item, i) => `
+        <div class="sidebar-item">
+            <div class="drag-icon"><i class="bi bi-grip-vertical"></i></div>
+            <input class="form-control" value="${item.title || ""}" placeholder="Ø§Ù„Ø¹Ù†ÙˆØ§Ù†" oninput="sidebarItems[${i}].title=this.value">
+            <input class="form-control" value="${item.url || ""}" placeholder="Ø§Ù„Ø±Ø§Ø¨Ø·" oninput="sidebarItems[${i}].url=this.value">
+            <input class="form-control" value="${item.icon || "bi-link"}" placeholder="Ø§Ù„Ø£ÙŠÙ‚ÙˆÙ†Ø©" oninput="sidebarItems[${i}].icon=this.value">
+            <button type="button" class="btn-danger-custom" onclick="sidebarItems.splice(${i},1);renderSidebarItems()"><i class="bi bi-trash"></i></button>
+        </div>
+    `).join("");
+}
+function addSidebarItem() {
+    sidebarItems.push({ title: "Ø¹Ù†ØµØ± Ø¬Ø¯ÙŠØ¯", url: "#", icon: "bi-link-45deg", visible: true });
+    renderSidebarItems();
+}
+
+function renderOffers() {
+    const c = el("offersContainer");
+    if (!c) return;
+    if (!offersList.length) {
+        c.innerHTML = `<div class="empty-state" style="grid-column:1/-1">Ù„Ø§ ØªÙˆØ¬Ø¯ Ø¹Ø±ÙˆØ¶ Ø­Ø§Ù„ÙŠØ§Ù‹.</div>`;
+        return;
+    }
+    c.innerHTML = offersList.map((o, i) => `
+        <article class="offer-home-card">
+            <div class="offer-home-media">
+                <img src="${o.image || "images2/html.gnn.png"}" alt="${o.name || ""}">
+                <span class="offer-discount-badge">${o.active !== false ? "Ù…ÙØ¹Ù„" : "Ù…Ø®ÙÙŠ"}</span>
+            </div>
+            <div class="offer-home-body">
+                <h3 class="offer-home-title">${o.name || ""}</h3>
+                <p class="offer-home-desc">${o.description || ""}</p>
+                <div class="offer-price-row">
+                    <span class="offer-price-new">${o.offerPrice || 0} Ø¯Ø¬</span>
+                    ${o.oldPrice ? `<span class="offer-price-old">${o.oldPrice} Ø¯Ø¬</span>` : ""}
+                </div>
+            </div>
+            <div class="offer-home-actions">
+                <button style="background:#edf8ff;color:#2785b5" onclick="openOfferModal(${i})">ØªØ¹Ø¯ÙŠÙ„</button>
+                <button style="background:#fff0f0;color:#dc3545" onclick="offersList.splice(${i},1);renderOffers()">Ø­Ø°Ù</button>
+            </div>
+        </article>
+    `).join("");
+}
+function openOfferModal(index = -1) {
+    el("offerIndex").value = index;
+    if (index >= 0 && offersList[index]) {
+        const o = offersList[index];
+        el("offerModalTitle").textContent = "ØªØ¹Ø¯ÙŠÙ„ Ø§Ù„Ø¹Ø±Ø¶";
+        el("offerName").value = o.name || "";
+        el("offerDesc").value = o.description || "";
+        el("offerOldPrice").value = o.oldPrice || "";
+        el("offerNewPrice").value = o.offerPrice || "";
+        el("offerImage").value = o.image || "";
+        el("offerActive").checked = o.active !== false;
+    } else {
+        el("offerModalTitle").textContent = "Ø¥Ø¶Ø§ÙØ© Ø¹Ø±Ø¶ Ø¬Ø¯ÙŠØ¯";
+        el("offerName").value = "";
+        el("offerDesc").value = "";
+        el("offerOldPrice").value = "";
+        el("offerNewPrice").value = "";
+        el("offerImage").value = "";
+        el("offerActive").checked = true;
+    }
+    offerModalInstance = bootstrap.Modal.getOrCreateInstance(el("offerModal"));
+    offerModalInstance.show();
+}
+function saveOfferModal() {
+    const idx = Number(el("offerIndex").value);
+    const data = {
+        name: el("offerName").value.trim(),
+        description: el("offerDesc").value.trim(),
+        oldPrice: el("offerOldPrice").value,
+        offerPrice: el("offerNewPrice").value,
+        image: el("offerImage").value.trim(),
+        active: el("offerActive").checked
+    };
+    if (!data.name) return showToast("Ø£Ø¯Ø®Ù„ Ø§Ø³Ù… Ø§Ù„Ø¹Ø±Ø¶", true);
+    if (idx >= 0) offersList[idx] = data;
+    else offersList.push(data);
+    renderOffers();
+    offerModalInstance?.hide();
+}
+
+function renderFeatures() {
+    const c = el("featuresContainer");
+    if (!c) return;
+    if (!featuresList.length) {
+        c.innerHTML = `<div class="empty-state">Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…Ù…ÙŠØ²Ø§Øª Ù…Ø¶Ø§ÙØ©.</div>`;
+        return;
+    }
+    c.innerHTML = featuresList.map((f, i) => `
+        <div class="feature-item">
+            <div class="row g-2 align-items-center">
+                <div class="col-md-3"><input class="form-control" value="${f.icon || "bi-stars"}" placeholder="Ø§Ù„Ø£ÙŠÙ‚ÙˆÙ†Ø©" oninput="featuresList[${i}].icon=this.value"></div>
+                <div class="col-md-4"><input class="form-control" value="${f.title || ""}" placeholder="Ø§Ù„Ø¹Ù†ÙˆØ§Ù†" oninput="featuresList[${i}].title=this.value"></div>
+                <div class="col-md-4"><input class="form-control" value="${f.text || ""}" placeholder="Ø§Ù„ÙˆØµÙ" oninput="featuresList[${i}].text=this.value"></div>
+                <div class="col-md-1"><button type="button" class="btn-danger-custom w-100" onclick="featuresList.splice(${i},1);renderFeatures()"><i class="bi bi-trash"></i></button></div>
+            </div>
+        </div>
+    `).join("");
+}
+function addFeature() {
+    featuresList.push({ icon: "bi-stars", title: "", text: "" });
+    renderFeatures();
+}
+
+function renderFaq() {
+    const c = el("faqContainer");
+    if (!c) return;
+    if (!faqList.length) {
+        c.innerHTML = `<div class="empty-state">Ù„Ø§ ØªÙˆØ¬Ø¯ Ø£Ø³Ø¦Ù„Ø© Ø´Ø§Ø¦Ø¹Ø© Ø¨Ø¹Ø¯.</div>`;
+        return;
+    }
+    c.innerHTML = faqList.map((f, i) => `
+        <div class="faq-item">
+            <div class="faq-top">
+                <input class="form-control" value="${f.question || ""}" placeholder="Ø§Ù„Ø³Ø¤Ø§Ù„" oninput="faqList[${i}].question=this.value">
+                <button type="button" class="btn-danger-custom" onclick="faqList.splice(${i},1);renderFaq()"><i class="bi bi-trash"></i></button>
+            </div>
+            <textarea class="form-control" rows="2" placeholder="Ø§Ù„Ø¥Ø¬Ø§Ø¨Ø©" oninput="faqList[${i}].answer=this.value">${f.answer || ""}</textarea>
+        </div>
+    `).join("");
+}
+function addFaq() {
+    faqList.push({ question: "", answer: "" });
+    renderFaq();
+}
+
+async function loadSettings() {
+    try {
+        const res = await fetch(`${API_URL}/settings`);
+        const data = await res.json();
+        const s = data?.settings || data?.data || data || {};
+        currentSettings = s;
+
+        el("storeName").value = s.navbar?.brandName || s.header?.brand || "";
+        el("storeSubtitle").value = s.navbar?.subtitle || s.header?.subtitle || "";
+        el("storeDescription").value = s.header?.description || "";
+        el("storeExtraText").value = s.header?.deliveryText || s.header?.extraText || "";
+        el("movingText").value = s.movingText || "";
+        if (s.navbar?.logo) { el("logoPreview").src = s.navbar.logo; el("adminLogo").src = s.navbar.logo; }
+
+        el("heroTitle").value = s.hero?.title || "";
+        el("heroText").value = s.hero?.text || "";
+        if (s.hero?.image) el("heroPreview").src = s.hero.image;
+        el("productsSectionTitle").value = s.productsSectionTitle || "";
+        el("categoriesSectionTitle").value = s.categoriesSectionTitle || "";
+        el("promoTitle").value = s.promo?.title || "";
+        el("promoButtonText").value = s.promo?.buttonText || "";
+        el("promoText").value = s.promo?.text || "";
+
+        el("featuresSectionTitle").value = s.featuresSection?.title || "";
+        el("featuresSectionSubtitle").value = s.featuresSection?.subtitle || "";
+        featuresList = Array.isArray(s.featuresSection?.items) ? s.featuresSection.items : (Array.isArray(s.features) ? s.features : []);
+
+        el("shippingText").value = s.shipping?.text || s.header?.deliveryText || "";
+        el("paymentText").value = s.shipping?.paymentText || "";
+        el("shippingDetails").value = s.shipping?.details || "";
+
+        el("emailUser").value = s.emailSettings?.emailUser || "";
+        el("orderReceiverEmail").value = s.emailSettings?.orderReceiverEmail || "";
+        el("emailPass").value = "";
+
+        el("contactPhone").value = s.contact?.phone || "";
+        el("contactEmail").value = s.contact?.email || "";
+        el("contactWhatsapp").value = s.contact?.whatsapp || "";
+        el("contactAddress").value = s.contact?.address || "";
+        el("contactFacebook").value = s.contact?.facebook || "";
+        el("contactInstagram").value = s.contact?.instagram || "";
+
+        el("aboutTitle").value = s.about?.title || "";
+        el("aboutText").value = s.about?.text || "";
+        if (s.about?.image) el("aboutPreview").src = s.about.image;
+
+        faqList = Array.isArray(s.faq) ? s.faq : [];
+        el("privacyTitle").value = s.privacy?.title || "";
+        el("privacyText").value = s.privacy?.text || "";
+
+        sidebarItems = Array.isArray(s.sidebar) ? s.sidebar : [];
+        offersList = Array.isArray(s.offers) ? s.offers : [];
+
+        fillThemeForm(s.theme);
+        renderSidebarItems();
+        renderOffers();
+        renderFeatures();
+        renderFaq();
+    } catch (err) {
+        console.error(err);
+        fillThemeForm(DEFAULT_THEME);
+        renderSidebarItems();
+        renderOffers();
+        renderFeatures();
+        renderFaq();
+    }
+}
+
+async function saveSettings() {
+    const emailUser = el("emailUser").value.trim();
+    const orderReceiverEmail = el("orderReceiverEmail").value.trim();
+    const emailPass = el("emailPass").value.trim();
+
+    if (emailUser && !isEmail(emailUser)) {
+        return showToast("ØµÙŠØºØ© Ø¨Ø±ÙŠØ¯ Ø§Ù„Ø¥Ø±Ø³Ø§Ù„ (EMAIL_USER) ØºÙŠØ± ØµØ­ÙŠØ­Ø©", true);
+    }
+    if (orderReceiverEmail && !isEmail(orderReceiverEmail)) {
+        return showToast("ØµÙŠØºØ© Ø¨Ø±ÙŠØ¯ Ø§Ù„Ø§Ø³ØªÙ‚Ø¨Ø§Ù„ (ORDER_RECEIVER_EMAIL) ØºÙŠØ± ØµØ­ÙŠØ­Ø©", true);
+    }
+
+    const emailSettingsPayload = {
+        emailUser,
+        orderReceiverEmail,
+        ...(emailPass ? { emailPass } : {})
+    };
+
+    const payload = {
+        ...currentSettings,
+        movingText: el("movingText").value.trim(),
+        productsSectionTitle: el("productsSectionTitle").value.trim(),
+        categoriesSectionTitle: el("categoriesSectionTitle").value.trim(),
+        theme: collectThemeFromForm(),
+        emailSettings: emailSettingsPayload,
+        navbar: {
+            ...(currentSettings.navbar || {}),
+            brandName: el("storeName").value.trim(),
+            subtitle: el("storeSubtitle").value.trim(),
+            logo: el("logoPreview").src
+        },
+        header: {
+            ...(currentSettings.header || {}),
+            brand: el("storeName").value.trim(),
+            subtitle: el("storeSubtitle").value.trim(),
+            description: el("storeDescription").value.trim(),
+            deliveryText: el("storeExtraText").value.trim()
+        },
+        hero: {
+            ...(currentSettings.hero || {}),
+            title: el("heroTitle").value.trim(),
+            text: el("heroText").value.trim(),
+            image: el("heroPreview").src
+        },
+        promo: {
+            ...(currentSettings.promo || {}),
+            title: el("promoTitle").value.trim(),
+            buttonText: el("promoButtonText").value.trim(),
+            text: el("promoText").value.trim()
+        },
+        featuresSection: {
+            title: el("featuresSectionTitle").value.trim(),
+            subtitle: el("featuresSectionSubtitle").value.trim(),
+            items: featuresList
+        },
+        shipping: {
+            text: el("shippingText").value.trim(),
+            paymentText: el("paymentText").value.trim(),
+            details: el("shippingDetails").value.trim()
+        },
+        contact: {
+            phone: el("contactPhone").value.trim(),
+            email: el("contactEmail").value.trim(),
+            whatsapp: el("contactWhatsapp").value.trim(),
+            address: el("contactAddress").value.trim(),
+            facebook: el("contactFacebook").value.trim(),
+            instagram: el("contactInstagram").value.trim()
+        },
+        about: {
+            title: el("aboutTitle").value.trim(),
+            text: el("aboutText").value.trim(),
+            image: el("aboutPreview").src
+        },
+        sidebar: sidebarItems,
+        offers: offersList,
+        faq: faqList,
+        privacy: {
+            title: el("privacyTitle").value.trim(),
+            text: el("privacyText").value.trim()
+        }
+    };
+
+    try {
+        const token = localStorage.getItem("adminToken") || "";
+        const res = await fetch(`${API_URL}/settings`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                ...(token ? { "Authorization": `Bearer ${token}` } : {})
+            },
+            body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        currentSettings = {
+            ...payload,
+            emailSettings: { emailUser, orderReceiverEmail }
+        };
+        el("emailPass").value = "";
+        showToast("ØªÙ… Ø­ÙØ¸ Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª ÙˆØ§Ù„Ø£Ù„ÙˆØ§Ù† ÙˆØ¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„Ø¨Ø±ÙŠØ¯ Ø¨Ù†Ø¬Ø§Ø­");
+    } catch (err) {
+        console.error(err);
+        showToast("ÙØ´Ù„ Ø­ÙØ¸ Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§ØªØŒ ØªØ­Ù‚Ù‚ Ù…Ù† Ø§Ù„Ø³ÙŠØ±ÙØ±", true);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", loadSettings);
+</script>
+</body>
+</html>
